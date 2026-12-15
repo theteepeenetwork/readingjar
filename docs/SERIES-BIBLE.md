@@ -28,12 +28,16 @@ How Readingjar series work, and the first four pitches. Pitches are drafts for t
 
 In `books/`, each checked with `scripts/check-books.mjs`:
 
-| Phase | Series | Genre | Book |
+Rewritten the same day to follow `docs/RESEARCH.md`: each has a "Before you read" page, more speech and refrains, and teacher notes for the three reads.
+
+| Step | Series | Genre | Book |
 |---|---|---|---|
-| 2 | Meg's Pot | fairytale | The Sock Hat |
-| 2 | Dot and Bud | adventure | The Map in the Tin |
-| 3 | Zip's Moon Shop | sci-fi | Hat On! |
-| 3 | Ask Doc Fox | facts | Up to the Moon |
+| Phase 2 · step 5 | Meg's Pot | fairytale | The Sock Hat |
+| Phase 2 · step 5 | Dot and Bud | adventure | The Map in the Tin |
+| Phase 3 · step 6 | Zip's Moon Shop | sci-fi | Hat On! |
+| Phase 3 · step 7 | Ask Doc Fox | facts | Up to the Moon |
+
+The order of the rest of the library is in `docs/ROADMAP.md`.
 
 Known limit of the prototype checker: it splits words by letters, so it cannot tell how a word is said. It would pass "her" or "chew" at Phase 2 because h-e-r and ch-e-w split into Phase 2 and 3 letters. Those were caught by hand. The real checker uses the hand-checked word map (SPEC §4).
 

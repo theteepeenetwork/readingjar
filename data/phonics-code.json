@@ -1,12 +1,39 @@
 {
-  "_note": "DRAFT. Scheme-neutral code list and the Letters and Sounds phases as the default progression. Check against the DfE Letters and Sounds (2007) document before release. Scheme maps (Sounds-Write etc.) live in data/schemes/.",
+  "_note": "DRAFT. Scheme-neutral code list and the Letters and Sounds phases as the default progression, split into teaching steps that follow the DfE Letters and Sounds (2007) order. Check against that document before release. Scheme maps (Sounds-Write etc.) live in data/schemes/. A book targets a step id such as 'ls-3.4'.",
   "gpcs": "Each GPC id is 'sound:spelling', e.g. 'k:ck', 'ai:ay', 'ai:a-e'. The word map (data/word-map.json) splits every word into these ids.",
   "progression": "letters-and-sounds",
   "levels": [
-    { "id": "ls-2", "label": "Phase 2", "newSpellings": ["s","a","t","p","i","n","m","d","g","o","c","k","ck","e","u","r","h","b","f","ff","l","ll","ss"], "trickyWords": ["the","to","I","no","go","into"] },
-    { "id": "ls-3", "label": "Phase 3", "newSpellings": ["j","v","w","x","y","z","zz","qu","ch","sh","th","ng","ai","ee","igh","oa","oo","ar","or","ur","ow","oi","ear","air","ure","er"], "trickyWords": ["he","she","we","me","be","was","you","they","all","are","my","her"] },
-    { "id": "ls-4", "label": "Phase 4", "newSpellings": [], "adds": "adjacent consonants (CVCC, CCVC, CCVCC)", "trickyWords": ["said","have","like","so","do","some","come","were","there","little","one","when","out","what"] },
-    { "id": "ls-5", "label": "Phase 5", "newSpellings": ["ay","ou","ie","ea","oy","ir","ue","aw","wh","ph","ew","oe","au","ey","a-e","e-e","i-e","o-e","u-e"], "adds": "alternative pronunciations of known spellings", "trickyWords": ["oh","their","people","Mr","Mrs","looked","called","asked","could"] },
-    { "id": "ls-6", "label": "Phase 6", "newSpellings": [], "adds": "suffixes, past tense, spelling rules", "trickyWords": [] }
+    { "id": "ls-2", "label": "Phase 2", "trickyWords": ["the","to","I","no","go","into"],
+      "steps": [
+        { "id": "ls-2.1", "label": "Phase 2 · step 1", "newSpellings": ["s","a","t","p"] },
+        { "id": "ls-2.2", "label": "Phase 2 · step 2", "newSpellings": ["i","n","m","d"] },
+        { "id": "ls-2.3", "label": "Phase 2 · step 3", "newSpellings": ["g","o","c","k"] },
+        { "id": "ls-2.4", "label": "Phase 2 · step 4", "newSpellings": ["ck","e","u","r"] },
+        { "id": "ls-2.5", "label": "Phase 2 · step 5", "newSpellings": ["h","b","f","ff","l","ll","ss"] }
+      ] },
+    { "id": "ls-3", "label": "Phase 3", "trickyWords": ["he","she","we","me","be","was","you","they","all","are","my","her"],
+      "steps": [
+        { "id": "ls-3.1", "label": "Phase 3 · step 1", "newSpellings": ["j","v","w","x"] },
+        { "id": "ls-3.2", "label": "Phase 3 · step 2", "newSpellings": ["y","z","zz","qu"] },
+        { "id": "ls-3.3", "label": "Phase 3 · step 3", "newSpellings": ["ch","sh","th","ng"] },
+        { "id": "ls-3.4", "label": "Phase 3 · step 4", "newSpellings": ["ai","ee","igh","oa"] },
+        { "id": "ls-3.5", "label": "Phase 3 · step 5", "newSpellings": ["oo","ar","or","ur"] },
+        { "id": "ls-3.6", "label": "Phase 3 · step 6", "newSpellings": ["ow","oi","ear"] },
+        { "id": "ls-3.7", "label": "Phase 3 · step 7", "newSpellings": ["air","ure","er"] }
+      ] },
+    { "id": "ls-4", "label": "Phase 4", "adds": "adjacent consonants (CVCC, CCVC, CCVCC); no new spellings", "trickyWords": ["said","have","like","so","do","some","come","were","there","little","one","when","out","what"],
+      "steps": [
+        { "id": "ls-4.1", "label": "Phase 4 · step 1", "newSpellings": [], "adds": "CVCC: tent, milk, lamp" },
+        { "id": "ls-4.2", "label": "Phase 4 · step 2", "newSpellings": [], "adds": "CCVC: frog, step, chimp" },
+        { "id": "ls-4.3", "label": "Phase 4 · step 3", "newSpellings": [], "adds": "CCVCC and two-syllable words: stamp, sandpit" }
+      ] },
+    { "id": "ls-5", "label": "Phase 5", "adds": "alternative pronunciations of known spellings", "trickyWords": ["oh","their","people","Mr","Mrs","looked","called","asked","could"],
+      "steps": [
+        { "id": "ls-5.1", "label": "Phase 5 · step 1", "newSpellings": ["ay","ou","ie","ea"] },
+        { "id": "ls-5.2", "label": "Phase 5 · step 2", "newSpellings": ["oy","ir","ue","aw"] },
+        { "id": "ls-5.3", "label": "Phase 5 · step 3", "newSpellings": ["wh","ph","ew","oe","au","ey"] },
+        { "id": "ls-5.4", "label": "Phase 5 · step 4", "newSpellings": ["a-e","e-e","i-e","o-e","u-e"] }
+      ] },
+    { "id": "ls-6", "label": "Phase 6", "adds": "suffixes, past tense, spelling rules", "trickyWords": [], "steps": [] }
   ]
 }

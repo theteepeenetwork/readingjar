@@ -11,15 +11,21 @@ const VOWELS = new Set(["a","e","i","o","u","ai","ee","igh","oa","oo","ar","or",
 // Common words taught as decodable in Phases 2 and 3 despite a final cluster or an unusual sound.
 const EXCEPTIONS = { "ls-2": ["and","of","is","his","as","has","off","back","put","pull","full"], "ls-3": [] };
 
+// A level id is a phase ("ls-3") or a step ("ls-3.4"). Tricky words and exceptions come in with their phase.
 function allowedAt(levelId) {
   const spellings = new Set(), tricky = new Set(), exceptions = new Set();
+  const phase = levelId.split(".")[0];
   for (const l of code.levels) {
-    l.newSpellings.forEach(s => spellings.add(s));
     l.trickyWords.forEach(w => tricky.add(w.toLowerCase()));
     (EXCEPTIONS[l.id] || []).forEach(w => exceptions.add(w));
-    if (l.id === levelId) break;
+    let stop = false;
+    for (const st of l.steps) {
+      st.newSpellings.forEach(s => spellings.add(s));
+      if (st.id === levelId) { stop = true; break; }
+    }
+    if (stop || l.id === levelId) break;
   }
-  return { spellings, tricky, exceptions, clustersOk: !["ls-2","ls-3"].includes(levelId) };
+  return { spellings, tricky, exceptions, clustersOk: !["ls-2","ls-3"].includes(phase) };
 }
 
 function split(word, spellings) {
@@ -54,11 +60,14 @@ for (const file of process.argv.slice(2)) {
   const text = readFileSync(file, "utf8");
   const level = text.match(/^level:\s*(\S+)/m)[1];
   const allow = allowedAt(level);
-  const story = text.split(/^## Quiz/m)[0].split(/^---$/m).slice(2).join("\n")
+  // Only the story pages are checked: from the first "## Page" heading to "## Teacher notes" or "## Quiz".
+  const story = text.slice(text.search(/^## Page/m)).split(/^## (Quiz|Teacher notes)/m)[0]
     .split("\n").filter(l => !/^\s*(#|>|Picture:)/.test(l)).join(" ");
   const words = story.match(/[A-Za-z’']+/g) || [];
   const flags = [...new Set(words)].map(w => [w, checkWord(w, allow)]).filter(([, r]) => r);
-  console.log(`${file}: ${words.length} words, ${flags.length ? flags.length + " flagged" : "all decodable"}`);
+  const trickyUsed = [...new Set(words.map(w => w.toLowerCase()).filter(w => allow.tricky.has(w)))];
+  console.log(`${file}: ${level}, ${words.length} words, ${flags.length ? flags.length + " flagged" : "all decodable"}; tricky words: ${trickyUsed.join(", ") || "none"}`);
+  if (trickyUsed.length > 4) console.log(`   warning: ${trickyUsed.length} different tricky words (aim for 4 or fewer)`);
   flags.forEach(([w, r]) => console.log(`   ${w}: ${r}`));
   failed += flags.length;
 }
