@@ -6,7 +6,7 @@ import plan from "../../data/library.json";
 
 // Read the books from disk: import.meta.glob is Vite's, and these tests run in Node.
 const root = join(__dirname, "../../books");
-const books = readdirSync(root).flatMap((dir) => readdirSync(join(root, dir)).map((f) => parseBook(f.replace(/\.md$/, ""), readFileSync(join(root, dir, f), "utf8"))));
+const books = readdirSync(root).filter((d) => d !== "pictures").flatMap((dir) => readdirSync(join(root, dir)).filter((f) => f.endsWith(".md")).map((f) => parseBook(f.replace(/\.md$/, ""), readFileSync(join(root, dir, f), "utf8"))));
 
 describe("the written books", () => {
   it("there are some", () => expect(books.length).toBeGreaterThan(0));

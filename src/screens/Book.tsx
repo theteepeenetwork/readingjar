@@ -1,6 +1,42 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { findBook, seriesOf } from "../data/library";
 import { levelLabel } from "../data/phonics";
+import type { Book } from "../data/books";
+import { bookToActivity, hasAllPictures, pictureFor, sendToStoryjar } from "../data/toStoryjar";
+import { STORYJAR_SIGN_IN } from "../data/storyjar";
+
+/** Put the book in the teacher's StoryJar library, then open StoryJar's Assign
+ *  sheet on it, where they choose a class or chosen pupils. */
+function AssignInStoryjar({ book, seriesTitle }: { book: Book; seriesTitle?: string }) {
+  const [state, setState] = useState<{ kind: "idle" | "sending" } | { kind: "error"; message: string; signedOut?: boolean }>({ kind: "idle" });
+  const r = book.report;
+  const blocker = !r.decodable || r.tooManyTricky
+    ? "This book has words to fix before it can be set."
+    : !hasAllPictures(book) ? "Every page needs its picture before this book can be set." : null;
+
+  async function send() {
+    setState({ kind: "sending" });
+    const result = await sendToStoryjar(bookToActivity(book, seriesTitle));
+    if (result.ok) window.location.assign(`${result.path}?assign=1`);
+    else setState({ kind: "error", message: result.message, signedOut: result.signedOut });
+  }
+
+  return (
+    <section className="card pad assign" aria-label="Assign in StoryJar">
+      <h2 className="h sub">Set this book</h2>
+      <p className="small">Readingjar puts the book in your StoryJar activities (or updates the copy you already have), then opens StoryJar&rsquo;s Assign sheet so you can set it for a whole class or for chosen pupils.</p>
+      {blocker ? <p className="small muted">{blocker}</p> : (
+        <button type="button" className="btn b-green" onClick={send} disabled={state.kind === "sending"}>
+          {state.kind === "sending" ? "Sending to StoryJar…" : "Assign in StoryJar"}
+        </button>
+      )}
+      {state.kind === "error" && (
+        <p className="small err" role="alert">{state.message}{state.signedOut && <> <a href={STORYJAR_SIGN_IN}>Sign in</a></>}</p>
+      )}
+    </section>
+  );
+}
 
 /** Bold **like this** inside a line, without HTML injection. */
 function Rich({ text }: { text: string }) {
@@ -26,6 +62,8 @@ export function BookScreen() {
         <p className="small muted">Prototype checker: it splits words by letters and cannot hear how a word is said, so a person still reads every book.</p>
       </section>
 
+      <AssignInStoryjar book={book} seriesTitle={series?.title} />
+
       <section className="card pad">
         <h2 className="h sub">Before you read</h2>
         <ul>{book.preRead.map((l, i) => <li key={i}><Rich text={l} /></li>)}</ul>
@@ -33,12 +71,17 @@ export function BookScreen() {
 
       <h2 className="h sub">Pages</h2>
       <ol className="pages">
-        {book.pages.map((p) => (
+        {book.pages.map((p) => {
+          const pic = pictureFor(book.slug, p.number);
+          return (
           <li key={p.number} className="spread card">
-            <div className="pic" role="img" aria-label={`Picture to come: ${p.pictureBrief}`}><span className="small muted">Picture to come</span><span className="small">{p.pictureBrief}</span></div>
+            {pic
+              ? <img className="pic" src={pic} alt={p.pictureBrief} loading="lazy" />
+              : <div className="pic" role="img" aria-label={`Picture to come: ${p.pictureBrief}`}><span className="small muted">Picture to come</span><span className="small">{p.pictureBrief}</span></div>}
             <div className="words">{p.text.map((t, i) => <p key={i} className="w read">{t}</p>)}<span className="pno muted small">{p.number}</span></div>
           </li>
-        ))}
+          );
+        })}
       </ol>
 
       <section className="card pad">
