@@ -1,0 +1,12 @@
+{
+  "_note": "DRAFT. Scheme-neutral code list and the Letters and Sounds phases as the default progression. Check against the DfE Letters and Sounds (2007) document before release. Scheme maps (Sounds-Write etc.) live in data/schemes/.",
+  "gpcs": "Each GPC id is 'sound:spelling', e.g. 'k:ck', 'ai:ay', 'ai:a-e'. The word map (data/word-map.json) splits every word into these ids.",
+  "progression": "letters-and-sounds",
+  "levels": [
+    { "id": "ls-2", "label": "Phase 2", "newSpellings": ["s","a","t","p","i","n","m","d","g","o","c","k","ck","e","u","r","h","b","f","ff","l","ll","ss"], "trickyWords": ["the","to","I","no","go","into"] },
+    { "id": "ls-3", "label": "Phase 3", "newSpellings": ["j","v","w","x","y","z","zz","qu","ch","sh","th","ng","ai","ee","igh","oa","oo","ar","or","ur","ow","oi","ear","air","ure","er"], "trickyWords": ["he","she","we","me","be","was","you","they","all","are","my","her"] },
+    { "id": "ls-4", "label": "Phase 4", "newSpellings": [], "adds": "adjacent consonants (CVCC, CCVC, CCVCC)", "trickyWords": ["said","have","like","so","do","some","come","were","there","little","one","when","out","what"] },
+    { "id": "ls-5", "label": "Phase 5", "newSpellings": ["ay","ou","ie","ea","oy","ir","ue","aw","wh","ph","ew","oe","au","ey","a-e","e-e","i-e","o-e","u-e"], "adds": "alternative pronunciations of known spellings", "trickyWords": ["oh","their","people","Mr","Mrs","looked","called","asked","could"] },
+    { "id": "ls-6", "label": "Phase 6", "newSpellings": [], "adds": "suffixes, past tense, spelling rules", "trickyWords": [] }
+  ]
+}

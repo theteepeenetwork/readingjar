@@ -25,7 +25,7 @@ Gpc         { id: "sound:spelling" }                       // e.g. "k:ck", "ai:a
 Progression { id, scheme: "letters-and-sounds"|"sounds-write"|..., levels: Level[] }
 Level       { id, label ("Phase 3", "Unit 12"), newGpcs[], trickyWords[], verified }
             // data/phonics-code.json (default) and data/schemes/*.json. Code allowed at a level = all newGpcs of that level and earlier ones.
-Series      { id, title, genre: fairytale|scifi|adventure|facts|..., blurb, cast: CharacterId[], unitRange: [from, to], status: draft|live }
+Series      { id, title, genre: fairytale|scifi|adventure|facts|..., blurb, cast: CharacterId[], levelRange: [from, to], status: draft|live }
 Character   { id, seriesId, name, oneLine, look (written description), referenceImage (asset), voiceNotes }
 Book        { id, seriesId, order, title, gpcsUsed[], trickyWordsUsed[],   // computed by the checker
               level (derived per progression: the earliest level that covers gpcsUsed), pages: Page[], quiz: Question[], status: draft|checked|published,
@@ -44,9 +44,9 @@ ClassLink   { storyjarClassId, name, pupils: { storyjarPupilId, firstName, level
 
 ## 3. The library
 
-- **Shelf view:** series as rows, books as covers along each row, ordered by unit. Filter by unit, genre and status. Each cover shows its unit, its status and whether it is published.
+- **Shelf view:** series as rows, books as covers along each row, ordered by level. Filter by level, genre and status. Each cover shows its level, its status and whether it is published.
 - **Book editor:** page-by-page text with the picture beside it, the live checker (§4) underlining any flagged word, a word count, and the quiz below. "Publish to StoryJar" is disabled while anything is flagged.
-- **Series page:** blurb, cast with reference sheets, unit range, list of books.
+- **Series page:** blurb, cast with reference sheets, level range, list of books.
 
 ---
 
@@ -56,7 +56,7 @@ The checker works on GPCs, not scheme units. Given a book's text and a target le
 
 1. Split text into words. Strip punctuation; keep apostrophes (`can't`).
 2. For each word:
-   - If it is in the **tricky words** allowed at this unit (cumulative), it passes and is listed under tricky words used.
+   - If it is in the **tricky words** allowed at this level (cumulative), it passes and is listed under tricky words used.
    - Otherwise look it up in the **word-to-sound mapping** (`data/word-map.json`: each word split into its sound-spelling pairs, for example `lorry → l·o·rr·y = /l/ /o/ /r/ /ee/`). The word passes if **every** GPC is taught at or before this level.
    - If the word is not in the map, it is flagged **unknown word**: the writer adds its split to the map (and the map grows with the library).
    - If any GPC is taught later, it is flagged with the **level that teaches it**.
@@ -83,7 +83,7 @@ Each book publishes as one StoryJar activity:
 | Each page | one entry in `page_content`: `{ heading?, passage, image }` |
 | Quiz | `questions`, placed on the pages after the story |
 
-Limits to respect: passage at most 2000 characters a page, question prompt at most 300, 2 to 4 options of at most 120 characters, pictures as PNG/JPEG/WebP data, at most 2 MB a picture and 10 MB a book. Early-unit quizzes should use picture options where it helps.
+Limits to respect: passage at most 2000 characters a page, question prompt at most 300, 2 to 4 options of at most 120 characters, pictures as PNG/JPEG/WebP data, at most 2 MB a picture and 10 MB a book. Early-level quizzes should use picture options where it helps.
 
 Re-publishing updates the same activity (`update_activity`), never makes a second copy.
 

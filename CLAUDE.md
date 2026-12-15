@@ -11,7 +11,7 @@ Spelljar (`theteepeenetwork/spelljar`) is the sibling app. Copy its stack, its s
 - **Respect StoryJar's limits** (SPEC §5): a passage is at most 2000 characters, a question prompt at most 300, 2 to 4 options of at most 120 characters, at most 2 MB a picture and 10 MB a book.
 - **Same characters, same look.** Every picture of a series character is made from that character's reference sheet in the series bible.
 - **Privacy:** Readingjar stores no child data in v1. Classes and pupils stay in StoryJar.
-- **UK English** everywhere, and UK primary vocabulary: pupils, Year 2, phonics unit, tricky words.
+- **UK English** everywhere, and UK primary vocabulary: pupils, Year 2, phonics phase, tricky words.
 - **Same fonts and tokens as Spelljar.** Figtree for the interface, Nunito for headings and buttons, Andika for any text a child reads.
 
 ## Suggested build order
