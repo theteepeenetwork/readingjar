@@ -1,0 +1,259 @@
+{
+  "_note": "Series, art styles and planned books. Written books live in books/ and are matched here by series and title.",
+  "series": [
+    {
+      "id": "tap-tap",
+      "title": "Tap! Tap!",
+      "phase": 2,
+      "genre": "first books (captions)",
+      "artStyle": "Board-book bold: thick black outlines, flat primary colours, big simple shapes on white",
+      "books": [
+        {
+          "title": "Sat!",
+          "level": "ls-2.1"
+        },
+        {
+          "title": "Tap, Tap, Pat!",
+          "level": "ls-2.1"
+        },
+        {
+          "title": "Sam in a Tin",
+          "level": "ls-2.2"
+        },
+        {
+          "title": "Mad Dad",
+          "level": "ls-2.2"
+        },
+        {
+          "title": "A Dog in a Pot",
+          "level": "ls-2.3"
+        },
+        {
+          "title": "Kit Got a Cod",
+          "level": "ls-2.3"
+        }
+      ]
+    },
+    {
+      "id": "megs-pot",
+      "title": "Meg's Pot",
+      "phase": 2,
+      "genre": "fairytale",
+      "artStyle": "Cosy storybook: soft gouache, warm oranges, plums and greens, wobbly ink outlines",
+      "books": [
+        {
+          "title": "Meg and the Red Rug",
+          "level": "ls-2.4"
+        },
+        {
+          "title": "The Sock Hat",
+          "level": "ls-2.5"
+        },
+        {
+          "title": "Meg and the Big Bell",
+          "level": "ls-2.5"
+        }
+      ]
+    },
+    {
+      "id": "dot-and-bud",
+      "title": "Dot and Bud",
+      "phase": 2,
+      "genre": "adventure",
+      "artStyle": "Energetic crayon and pencil on textured paper, earthy browns with bright red accents",
+      "books": [
+        {
+          "title": "The Map in the Tin",
+          "level": "ls-2.5"
+        },
+        {
+          "title": "Dot and Bud Dig",
+          "level": "ls-2.5"
+        },
+        {
+          "title": "Dot and Bud in the Fog",
+          "level": "ls-2.5"
+        }
+      ]
+    },
+    {
+      "id": "gus-the-bug",
+      "title": "Gus the Bug",
+      "phase": 2,
+      "genre": "animal",
+      "artStyle": "Bug's-eye view: detailed coloured pencil, giant grass and leaves, dewy greens",
+      "books": [
+        {
+          "title": "Gus in a Cup",
+          "level": "ls-2.4"
+        },
+        {
+          "title": "Gus on a Bus",
+          "level": "ls-2.5"
+        },
+        {
+          "title": "Gus and the Big Bad Bug",
+          "level": "ls-2.5"
+        }
+      ]
+    },
+    {
+      "id": "nan-and-ted",
+      "title": "Nan and Ted",
+      "phase": 2,
+      "genre": "funny everyday",
+      "artStyle": "Retro 1960s cartoon: flat pastels, rounded shapes, dotty patterns",
+      "books": [
+        {
+          "title": "Ted Can Run",
+          "level": "ls-2.4"
+        },
+        {
+          "title": "Nan Has a Big Fan",
+          "level": "ls-2.5"
+        },
+        {
+          "title": "Nan and the Hot Pot",
+          "level": "ls-2.5"
+        }
+      ]
+    },
+    {
+      "id": "jet-the-vet",
+      "title": "Jet the Vet",
+      "phase": 3,
+      "genre": "funny animal",
+      "artStyle": "Soft rounded digital pastels, chunky friendly animals, gentle shading",
+      "books": [
+        {
+          "title": "Jet the Vet",
+          "level": "ls-3.1"
+        },
+        {
+          "title": "Jet and the Ox",
+          "level": "ls-3.1"
+        },
+        {
+          "title": "Jet and the Buzz Bug",
+          "level": "ls-3.2"
+        },
+        {
+          "title": "A Fish in a Dish",
+          "level": "ls-3.3"
+        },
+        {
+          "title": "Jet in the Rain",
+          "level": "ls-3.4"
+        }
+      ]
+    },
+    {
+      "id": "queen-jess",
+      "title": "Queen Jess",
+      "phase": 3,
+      "genre": "fairytale",
+      "artStyle": "Illuminated manuscript: tapestry textures, gold borders, rich reds and blues",
+      "books": [
+        {
+          "title": "Queen Jess and the Moth",
+          "level": "ls-3.4"
+        },
+        {
+          "title": "The Goat in the Moat",
+          "level": "ls-3.4"
+        },
+        {
+          "title": "Queen Jess and the Cook",
+          "level": "ls-3.5"
+        },
+        {
+          "title": "The Coin in the Well",
+          "level": "ls-3.6"
+        },
+        {
+          "title": "The Dark Tower",
+          "level": "ls-3.7"
+        }
+      ]
+    },
+    {
+      "id": "zips-moon-shop",
+      "title": "Zip's Moon Shop",
+      "phase": 3,
+      "genre": "sci-fi",
+      "artStyle": "Retro flat sci-fi: bold teal, orange and cream, halftone dots, geometric shapes",
+      "books": [
+        {
+          "title": "A Job for Zip",
+          "level": "ls-3.5"
+        },
+        {
+          "title": "Zip and the Moon Car",
+          "level": "ls-3.5"
+        },
+        {
+          "title": "Hat On!",
+          "level": "ls-3.6"
+        },
+        {
+          "title": "The Big Boing",
+          "level": "ls-3.6"
+        },
+        {
+          "title": "Fair Hair for Bob",
+          "level": "ls-3.7"
+        }
+      ]
+    },
+    {
+      "id": "ask-doc-fox",
+      "title": "Ask Doc Fox",
+      "phase": 3,
+      "genre": "facts",
+      "artStyle": "Field guide: crisp line art with flat watercolour wash, labelled diagrams, white backgrounds",
+      "books": [
+        {
+          "title": "Can a Fish Sing?",
+          "level": "ls-3.3"
+        },
+        {
+          "title": "Look at Teeth",
+          "level": "ls-3.4"
+        },
+        {
+          "title": "Rain and Hail",
+          "level": "ls-3.4"
+        },
+        {
+          "title": "Hoot! An Owl at Night",
+          "level": "ls-3.6"
+        },
+        {
+          "title": "Up to the Moon",
+          "level": "ls-3.7"
+        }
+      ]
+    },
+    {
+      "id": "the-torch-club",
+      "title": "The Torch Club",
+      "phase": 3,
+      "genre": "mystery",
+      "artStyle": "Night-time chalk pastel: deep blues, torchlight yellow beams, silhouettes",
+      "books": [
+        {
+          "title": "The Dark Wood",
+          "level": "ls-3.5"
+        },
+        {
+          "title": "A Coin in the Soil",
+          "level": "ls-3.6"
+        },
+        {
+          "title": "The Fair at Night",
+          "level": "ls-3.7"
+        }
+      ]
+    }
+  ]
+}
