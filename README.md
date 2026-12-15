@@ -9,6 +9,7 @@ Status: **spec stage.** No code yet.
 | `CLAUDE.md` | Build rules and order for Claude Code |
 | `docs/SPEC.md` | Product and build spec, with open decisions in §10 |
 | `docs/ROADMAP.md` | Which series sit at which phase and step, and what to write first |
+| `docs/LIBRARY-PLAN.md` | Phase 2 and 3 series, art styles and every book title by step |
 | `docs/RESEARCH.md` | Reading research behind the design |
 | `docs/SERIES-BIBLE.md` | How series, characters and stories work, and the first four series pitches |
 | `data/phonics-code.json` | Scheme-neutral code and the Letters and Sounds phases (draft) |
