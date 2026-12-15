@@ -68,3 +68,4 @@ Picture: Tip curled up asleep in the pot with the red flower on his head. Dad sm
 3. Where did Tip dig? — **in the pot** / in a tin / in a bed
 4. What did Dad, Pat and Sam shout? — **No, Tip! No!** / Dig, dig, dig! / Tap, tap!
 5. Was Dad mad at the end? — **No, Dad is not mad** / Yes, very mad
+6. Why did they shout "No, Tip! No!"? — **Tip was digging in the pot** / Tip ran away / Tip ate the tea

@@ -103,9 +103,24 @@ Each book publishes as one StoryJar activity:
 | Book title | `title` |
 | "Read each page. Then answer the questions at the end." | `instructions` (read aloud to KS1; at most 500 characters) |
 | Tags | `Reading`, the level in each progression (`Phase 3`, and `Sounds-Write`, `Unit N` for schools using it), the series title, the genre |
-| Pre-read | page 1 of `page_content`: heading "Before you read", the focus sounds, tricky words and vocabulary |
-| Each story page | one entry in `page_content`: `{ heading?, passage, image }` |
-| Quiz | `questions`, placed on the pages after the story |
+| Pre-read | page 1, drawn for the pupil: "Before you read", the focus sounds as letter tiles, the words to sound out, the tricky words. The vocabulary and the three-reads notes are the teacher's and stay in Readingjar |
+| Each story page | one entry in `page_content`, drawn here as one picture: the illustration on the left, the words in Andika on the right. The words are also in the picture's alt text |
+| Quiz | `questions`, two to a page after the story (StoryJar's `layout: "book"`) |
+
+### 5a. The pupil's safe area (fixed rule, measured 15 Dec 2026)
+
+On a pupil's screen StoryJar draws its own controls over the edges of the page at a fixed size: the top bar and the instructions line, and the page tray with the + and pen buttons right across the bottom. On StoryJar's 1000 × 700 page:
+
+- **Nothing a child must see above y = 130 or below y = 550**, or outside x = 40 to 960. Measured covers: 103/124 on an iPad Air in landscape, 114/137 on an older iPad, 121/145 on a Chromebook (top/bottom).
+- Pages are made for landscape. A page narrower than 900px (an iPad in portrait, a small window) stacks StoryJar's top bar and loses about 100 more at the top.
+- Pictures are framed for it: the subject sits in the middle of the picture, nothing that matters at its edges.
+- The rule lives in code in two places, which must agree: `SAFE` in `src/data/toStoryjar.ts` here, and `BOOK_SAFE_TOP` / `BOOK_SAFE_BOTTOM` in StoryJar's `src/lib/api/quizLayout.ts`.
+
+### 5b. Quiz rules
+
+- 4 or 6 questions, so every quiz page is full (two to a page), with at least one "why" or "how".
+- A question never refers to a page number: children do not track page numbers, and StoryJar's page count includes the pre-read page.
+- Ask about the story, not about the picture alone (SERIES-BIBLE).
 
 Limits to respect: passage at most 2000 characters a page, question prompt at most 300, 2 to 4 options of at most 120 characters, pictures as PNG/JPEG/WebP data, at most 2 MB a picture and 10 MB a book. Early-level quizzes should use picture options where it helps.
 

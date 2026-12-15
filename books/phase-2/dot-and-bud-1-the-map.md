@@ -74,5 +74,6 @@ Picture: Bud runs off with the ham, tail wagging. In the corner of the map, a ti
 1. Where do Dot and Bud dig first? — **in the mud** / in the sand / on a hill
 2. What is in the tin? — **a map** / a ham / a bag
 3. Where is the red dot? — **on top of a hill** / in the tin / on a hat
-4. Why is Dot sad on page 7? — **She got a ham, not something better** / She lost Bud / The map got wet
+4. Why is Dot sad when they open the bag? — **There is only a ham in it** / She lost Bud / The map got wet
 5. Who made the map? — **Bud** / Dot / Nobody
+6. How does Bud feel at the end? — **happy** / sad / cross

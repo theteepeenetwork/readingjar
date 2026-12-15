@@ -74,3 +74,4 @@ Picture: Dad has cut the cod into pieces: one on Kit's dish, one on Tip's dish, 
 3. What did Kit do to the pan? — **She tapped it** / She sat in it / She hid it
 4. When did Kit get the cod? — **When Dad and Tip had a nap** / When Dad was cooking / When Pat fed her
 5. How do you know nobody stayed cross at the end? — **They all dig in together** / Kit ran away / Dad went to bed
+6. Why did Dad say "No, Kit!"? — **Kit wanted the cod** / Kit was on the mat / Kit was asleep

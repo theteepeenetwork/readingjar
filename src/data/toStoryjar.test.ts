@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BOOKS, seriesOf } from "./library";
-import { bookToActivity, hasAllPictures, pictureBox, PAGE_H, sendToStoryjar, STORYJAR_BOOKS } from "./toStoryjar";
+import { bookToActivity, hasAllPictures, MIN_WORDS_PX, pupilPreRead, sendToStoryjar, storyLayout, STORYJAR_BOOKS, SAFE } from "./toStoryjar";
 
 const tapTap = BOOKS.filter((b) => b.series === "Tap! Tap!").sort((a, b) => a.order - b.order);
 
@@ -10,36 +10,56 @@ describe("a book as a StoryJar activity", () => {
     for (const b of tapTap) expect(hasAllPictures(b), b.slug).toBe(true);
   });
 
+  it("gives the pupil the sounds, the words to sound out and the tricky words, and keeps the teacher's notes back", () => {
+    const sat = pupilPreRead(tapTap[0]);
+    expect(sat).toEqual({ sounds: ["s", "a", "t", "p"], words: ["sat", "tap", "Pat"], tricky: [] });
+    const kit = pupilPreRead(tapTap[5]);
+    expect(kit.tricky).toEqual(["the", "no"]);
+    for (const b of BOOKS) {
+      const p = pupilPreRead(b);
+      expect(p.sounds.length, b.slug).toBeGreaterThan(0);
+      const a = bookToActivity(b);
+      expect(a.pages[0].alt).not.toMatch(/Vocabulary|Read 1/);
+    }
+  });
+
   it("is Before you read, one page per story page, then the quiz, within StoryJar's limits", () => {
     for (const book of tapTap) {
       const a = bookToActivity(book, seriesOf(book)?.title);
-      expect(a.pageContent[0].heading).toBe("Before you read");
-      expect(a.pageContent[0].passage).not.toMatch(/\*/);
-      expect(a.pageContent).toHaveLength(book.pages.length + 1);
-      // Every page up to the last story page has a background, with no gap
-      // (StoryJar blanks everything after the first page without one).
-      expect(a.pictures.map((p) => p.page)).toEqual([0, ...book.pages.map((_, i) => i + 1)]);
-      expect(a.pictures[0].url).toBeUndefined();
-      expect(a.pictures.slice(1).every((p) => p.url)).toBe(true);
-      expect(a.pageContent.length + Math.ceil(a.questions.length / 2)).toBeLessThanOrEqual(30);
-      for (const c of a.pageContent) expect((c.passage ?? "").length).toBeLessThanOrEqual(2000);
+      expect(a.pages[0].kind).toBe("preread");
+      expect(a.pages).toHaveLength(book.pages.length + 1);
+      expect(a.pages.slice(1).every((p) => p.kind === "story" && p.url)).toBe(true);
+      expect(a.pages.length + Math.ceil(a.questions.length / 2)).toBeLessThanOrEqual(30);
+      for (const p of a.pages) expect(p.alt.length).toBeLessThanOrEqual(300);
       for (const q of a.questions) {
         expect(q.prompt.length).toBeLessThanOrEqual(300);
         expect(q.options.length).toBeGreaterThanOrEqual(2);
         expect(q.options.length).toBeLessThanOrEqual(4);
         for (const o of q.options) expect(o.length).toBeLessThanOrEqual(120);
+        // A question never sends a child hunting for a page number.
+        expect(q.prompt, book.slug).not.toMatch(/\bpage\b/i);
       }
-      expect(a.tags.length).toBeLessThanOrEqual(11);
+      // Quiz pages hold two questions each, so an even count leaves no half-empty page.
+      expect(a.questions.length % 2, book.slug).toBe(0);
       expect(a.slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
     }
   });
 
-  it("leaves room under the words for a picture", () => {
-    for (const lines of [1, 2, 3]) {
-      const box = pictureBox(lines);
-      expect(box.y).toBeGreaterThan(24 + lines * 40);
-      expect(box.y + box.h).toBeLessThanOrEqual(PAGE_H);
-      expect(box.h).toBeGreaterThan(400);
+  it("keeps the picture and the words inside the safe area, and the words big", () => {
+    expect(SAFE).toMatchObject({ top: 130, bottom: 550 });
+    const measure = (t: string, px: number) => t.length * px * 0.52;
+    expect(storyLayout(["Pat sat."], measure).px).toBe(64);
+    for (const book of BOOKS) for (const p of book.pages) {
+      const lay = storyLayout(p.text, measure);
+      const where = `${book.slug} page ${p.number}`;
+      expect(lay.px, where).toBeGreaterThanOrEqual(MIN_WORDS_PX);
+      for (const b of [lay.picture, lay.words]) {
+        expect(b.y).toBeGreaterThanOrEqual(SAFE.top);
+        expect(b.y + b.h).toBeLessThanOrEqual(SAFE.bottom);
+        expect(b.x + b.w).toBeLessThanOrEqual(SAFE.right);
+      }
+      expect(lay.height, where).toBeLessThanOrEqual(lay.words.h);
+      for (const r of lay.rows) expect(measure(r, lay.px), where).toBeLessThanOrEqual(lay.words.w);
     }
   });
 });
@@ -48,7 +68,7 @@ describe("sending to StoryJar", () => {
   const draft = bookToActivity(tapTap[0]);
   const ok = (status: number, body: unknown) => async () => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
-  it("posts JSON with every picture and returns the activity's path", async () => {
+  it("posts JSON with a picture for every page and returns the activity's path", async () => {
     let sent: { url: string; init?: RequestInit } | undefined;
     const r = await sendToStoryjar(draft, async () => "data:image/jpeg;base64,AAAA", async (url, init) => {
       sent = { url, init };
@@ -56,9 +76,9 @@ describe("sending to StoryJar", () => {
     });
     expect(r).toEqual({ ok: true, path: "/teacher/activities/a1", created: true });
     expect(sent!.url).toBe(STORYJAR_BOOKS);
-    expect((sent!.init!.headers as Record<string, string>)["content-type"]).toBe("application/json");
     const body = JSON.parse(String(sent!.init!.body));
-    expect(body.page_content.filter((c: { image?: unknown }) => c.image)).toHaveLength(tapTap[0].pages.length + 1);
+    expect(body.page_content).toHaveLength(tapTap[0].pages.length + 1);
+    expect(body.page_content.every((c: { image?: unknown; heading?: unknown }) => c.image && !c.heading)).toBe(true);
   });
 
   it("says when the teacher is signed out, and passes StoryJar's own words on", async () => {
@@ -67,7 +87,6 @@ describe("sending to StoryJar", () => {
   });
 
   it("never follows a path that is not a StoryJar activity", async () => {
-    const r = await sendToStoryjar(draft, async () => "x", ok(200, { path: "https://evil.example/" }));
-    expect(r.ok).toBe(false);
+    expect((await sendToStoryjar(draft, async () => "x", ok(200, { path: "https://evil.example/" }))).ok).toBe(false);
   });
 });

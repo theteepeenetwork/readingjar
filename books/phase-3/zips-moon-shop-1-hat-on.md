@@ -79,3 +79,4 @@ Picture: The customer flies off happily. Zip holds out a hand, but Bob is alread
 3. Why are there no hats in the shop? — **Bob has had them all** / Zip lost them / The ship took them
 4. What does Zip make the hats from? — **a red rug** / a sock / a coin
 5. How do you think Zip feels at the end? Why? — **Cross, because Bob has the coin** / Happy, because he is rich / Sleepy, because it is night
+6. Who keeps eating everything? — **Bob** / Zip / the big thing

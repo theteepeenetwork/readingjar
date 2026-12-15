@@ -54,7 +54,6 @@ Picture: Pat sits back in the armchair, and the blue bird is sitting on top of h
 
 ## Quiz
 1. Who sat in the chair? — **Pat** / Dad / Sam
-2. What sound did Pat hear? — **Tap! Tap!** / Pop! Pop! / Sat! Sat!
-3. What did Pat say on page 6? — **Tap?** / Sat! / Pat!
-4. Why did Pat shut her eyes and fold her arms? — **She wanted to rest** / She was hungry / She was cold
-5. How do you think Pat felt at the end? — **Surprised** / Sad / Sleepy
+2. Why did Pat shut her eyes and fold her arms? — **She wanted to rest** / She was hungry / She was cold
+3. Where was the bird at the end? — **on Pat's head** / in a tree / at the window
+4. How do you think Pat felt at the end? — **Surprised** / Sad / Sleepy

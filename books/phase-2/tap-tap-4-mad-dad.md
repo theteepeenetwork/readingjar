@@ -71,3 +71,4 @@ Picture: Dad, Pat and Sam march round the kitchen banging pans and tins, all lau
 3. Why was Dad mad? — **The din woke him up** / Sam ate his tea / Pat lost his hat
 4. How did Pat and Sam feel when Dad was mad? — **sad** / happy / sleepy
 5. What did Dad do at the end? — **He joined in and tapped a pan** / He went back to sleep / He hid the pans
+6. How did Dad feel at the end? — **happy** / cross / sleepy

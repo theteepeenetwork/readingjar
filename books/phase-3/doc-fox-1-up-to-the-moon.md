@@ -70,4 +70,5 @@ Picture: A cow trying to jump in a tiny helmet, looking disappointed. Doc Fox la
 2. When can you see the moon? — **at night** / never / only in a rocket
 3. Why can you not hear a thing on the moon? — **There is no air** / It is too far / It is too dark
 4. What made the big pit in the moon? — **a rock hit it** / a rocket / a cow
-5. Is the cow on page 8 a fact or a joke? — **a joke** / a fact
+5. Can a cow get on the moon? — **No** / Yes
+6. How can you get to the moon? — **in a rocket** / with a big hop / on a cow

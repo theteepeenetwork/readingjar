@@ -71,3 +71,4 @@ Picture: Pat, Dad and Sam each sit in their own giant biscuit tin, laughing. Dad
 3. What did Pat do to the tin? — **Pat tapped it** / Pat sat on it / Pat hid it
 4. How did they know Sam was in the tin? — **Sam tapped back** / They saw his feet / Sam sang
 5. Where is Dad at the end? — **in a tin** / in bed / in the garden
+6. Why did Pat tap the tin? — **To find out if Sam was in it** / To make a din / To wake Dad up

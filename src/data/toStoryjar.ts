@@ -1,103 +1,267 @@
 // Turning a Readingjar book into a StoryJar activity (SPEC §5), and sending it.
 //
-// The book becomes: page 1 "Before you read", one page per story page (the
-// words as the page heading, the picture below them as the page background),
-// then the quiz, which StoryJar lays out on the pages after the story. StoryJar
-// stores the pictures itself; it never fetches a URL from here.
+// The book becomes: page 1 "Before you read" for the pupil (the sounds as letter
+// tiles, words to sound out, tricky words), one page per story page, then the
+// quiz, which StoryJar lays out two questions to a page after the story.
 //
-// The words stay real text on the canvas, not part of the picture, so the page
-// is read, not looked at. The picture is drawn onto a 1000×700 page (StoryJar's
-// canvas, at 2×) below the space the words take, so the two never overlap.
+// Every page is drawn here as one picture: the words in Andika (the font a child
+// reads in every Jar app), the illustration below them. StoryJar's canvas cannot
+// set a font or keep text clear of its own controls, and a book must get both
+// right on every page. The words also go in each picture's alt text.
+//
+// THE SAFE AREA. On a pupil's screen StoryJar draws its controls over the edges
+// of the page: the top bar and the instructions line over the top, the page tray
+// and the + and pen buttons right across the bottom. Measured on 15 December 2026
+// (StoryJar docs/readingjar.md): nothing a child must see above y=130 or below
+// y=550, on StoryJar's 1000 × 700 page. Everything drawn here stays inside it.
 import type { Book } from "./books";
 import { levelLabel } from "./phonics";
 
 export const STORYJAR_BOOKS = "/api/readingjar/v1/books";
 
+export const PAGE_W = 1000;
+export const PAGE_H = 700;
+export const SAFE = { top: 130, bottom: 550, left: 40, right: 960 } as const;
+
 const pictureUrls = import.meta.glob("../../books/pictures/*/*.{jpg,jpeg,png,webp}", {
   query: "?url", import: "default", eager: true,
 }) as Record<string, string>;
 
-/** The picture for one page of a book (or its cover, page 0), if there is one. */
+/** The picture for one page of a book (or its cover), if there is one. */
 export function pictureFor(slug: string, page: number | "cover"): string | undefined {
   const name = page === "cover" ? "cover" : `page-${page}`;
-  const hit = Object.entries(pictureUrls).find(([p]) => p.includes(`/pictures/${slug}/${name}.`));
-  return hit?.[1];
+  return Object.entries(pictureUrls).find(([p]) => p.includes(`/pictures/${slug}/${name}.`))?.[1];
 }
 
 export const hasAllPictures = (book: Book) => book.pages.every((p) => pictureFor(book.slug, p.number));
 
-// StoryJar's canvas and where it puts a page heading (src/lib/api/quizLayout.ts
-// in the StoryJar repo): 1000×700, heading at y=24 in 40px type.
-export const PAGE_W = 1000;
-export const PAGE_H = 700;
-const HEADING_Y = 24;
-const HEADING_LINE = 54; // 40px type at 1.35
-const MARGIN = 40;
-
-/** Where the picture goes on a page with `lines` lines of words above it. */
-export function pictureBox(lines: number) {
-  const top = HEADING_Y + Math.max(1, lines) * HEADING_LINE + 20;
-  return { x: MARGIN, y: top, w: PAGE_W - MARGIN * 2, h: PAGE_H - MARGIN / 2 - top };
-}
-
 const plain = (s: string) => s.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\*([^*]+)\*/g, "$1").trim();
 
-/** A page's background. With no `url` it is a plain white page. */
-export interface ActivityPicture { page: number; url?: string; lines: number; alt: string }
+/** The pupil's half of "Before you read": sounds, words to sound out, tricky words.
+ *  The vocabulary and the three-reads notes are the teacher's, and stay in Readingjar. */
+export function pupilPreRead(book: Book): { sounds: string[]; words: string[]; tricky: string[] } {
+  const line = (label: string) => plain(book.preRead.find((l) => plain(l).toLowerCase().startsWith(label)) ?? "").replace(/^[^:]*:\s*/, "");
+  const sounds: string[] = [];
+  const words: string[] = [];
+  for (const m of line("focus sounds").matchAll(/([a-z]+)\s*\(([^)]*)\)/gi)) {
+    sounds.push(m[1]);
+    for (const w of m[2].split(",").map((x) => x.trim()).filter(Boolean)) {
+      if (!words.some((x) => x.toLowerCase() === w.toLowerCase())) words.push(w);
+    }
+  }
+  const t = line("tricky words");
+  const tricky = /^none\b/i.test(t) ? [] : t.split(",").map((x) => x.trim()).filter(Boolean);
+  return { sounds, words, tricky };
+}
+
+export type PageArt =
+  | { kind: "preread"; sounds: string[]; words: string[]; tricky: string[]; alt: string }
+  | { kind: "story"; lines: string[]; url?: string; alt: string };
+
 export interface ActivityDraft {
   slug: string;
   title: string;
   instructions: string;
   tags: string[];
-  /** page_content without pictures; `pictures` says which page gets which. */
-  pageContent: { heading?: string; passage?: string }[];
-  pictures: ActivityPicture[];
+  /** One entry per page before the quiz, page 1 first. */
+  pages: PageArt[];
   questions: { prompt: string; options: string[]; correct: number }[];
 }
 
 /** Everything but the pixels: pure, so it is tested. */
 export function bookToActivity(book: Book, seriesTitle = book.series): ActivityDraft {
-  const pageContent: ActivityDraft["pageContent"] = [
-    { heading: "Before you read", passage: book.preRead.map(plain).join("\n") },
-  ];
-  // StoryJar keeps page backgrounds as one unbroken list from page 1: a page
-  // with none ends the list, and every page after it is made blank. So the
-  // "Before you read" page gets a plain white background, or the story pages'
-  // pictures after it would be dropped.
-  const pictures: ActivityPicture[] = [{ page: 0, lines: 1, alt: "A plain white page." }];
-  for (const p of book.pages) {
-    pageContent.push({ heading: p.text.join("\n") });
-    const url = pictureFor(book.slug, p.number);
-    if (url) pictures.push({ page: pageContent.length - 1, url, lines: p.text.length, alt: `${p.text.join(" ")} ${p.pictureBrief}`.trim() });
-  }
+  const pre = pupilPreRead(book);
+  const preAlt = [
+    `Before you read. Sounds: ${pre.sounds.join(", ")}.`,
+    pre.words.length ? `Words: ${pre.words.join(", ")}.` : "",
+    pre.tricky.length ? `Tricky words: ${pre.tricky.join(", ")}.` : "",
+  ].filter(Boolean).join(" ");
   return {
     slug: book.slug,
     title: `${book.title} (${seriesTitle} ${book.order})`,
     instructions: "Read each page. Then answer the questions at the end.",
     tags: ["Reading", levelLabel(book.level), seriesTitle, "Readingjar"],
-    pageContent,
-    pictures,
+    pages: [
+      { kind: "preread", ...pre, alt: preAlt },
+      ...book.pages.map((p): PageArt => ({
+        kind: "story",
+        lines: p.text,
+        url: pictureFor(book.slug, p.number),
+        alt: `${p.text.join(" ")} Picture: ${p.pictureBrief}`.slice(0, 300),
+      })),
+    ],
     questions: book.quiz.map((q) => ({ prompt: q.prompt, options: q.options, correct: q.correct })),
   };
 }
 
-/** Draw one picture onto a StoryJar page, below its words. Browser only. */
-export async function composePage(pic: ActivityPicture): Promise<string> {
+// ---- Drawing (browser only) -------------------------------------------------
+
+const INK = "#1f2430";
+const FONT = "Andika";
+// A story page is side by side, because the safe area is wide and short
+// (920 × 420): the picture on the left at the full height, the words on the
+// right, big and centred. Words below a picture would leave it a third smaller.
+// A wordier page gives its picture a little less width so the words stay big.
+const GUTTER = 30;
+const boxes = (picW: number) => ({
+  picture: { x: SAFE.left, y: SAFE.top, w: picW, h: SAFE.bottom - SAFE.top },
+  words: { x: SAFE.left + picW + GUTTER, y: SAFE.top, w: SAFE.right - SAFE.left - picW - GUTTER, h: SAFE.bottom - SAFE.top },
+});
+export const PICTURE_WIDTHS = [560, 500, 440, 380];
+export const MIN_WORDS_PX = 40;
+
+function wrap(lines: string[], px: number, width: number, measure: (t: string, px: number) => number) {
+  const rows: string[] = [];
+  const lineOf: number[] = [];
+  let ok = true;
+  const greedy = (line: string, w: number) => {
+    const out: string[] = [];
+    let row = "";
+    for (const word of line.split(/\s+/)) {
+      const next = row ? `${row} ${word}` : word;
+      if (measure(next, px) <= w) row = next;
+      else if (!row) { ok = false; row = word; }
+      else { out.push(row); row = word; }
+    }
+    out.push(row);
+    return out;
+  };
+  lines.forEach((line, li) => {
+    let out = greedy(line, width);
+    // Balance a broken line, so "Kit is not / sad." becomes "Kit is / not sad."
+    if (out.length > 1) {
+      // the narrowest width that still needs no more rows than the plain wrap
+      let lo = 0, hi = width;
+      for (let i = 0; i < 20; i++) {
+        const mid = (lo + hi) / 2;
+        const tryOk = ok;
+        if (greedy(line, mid).length <= out.length && ok) hi = mid; else lo = mid;
+        ok = tryOk;
+      }
+      out = greedy(line, hi);
+    }
+    for (const r of out) { rows.push(r); lineOf.push(li); }
+  });
+  // a little extra space where one of the page's own lines ends and the next begins
+  const height = rows.length * px * 1.3 + (lines.length - 1) * px * 0.4;
+  return { ok, rows, lineOf, height };
+}
+
+/** Where the picture and the words go on a story page, and how big the words are. */
+export function storyLayout(lines: string[], measure: (text: string, px: number) => number) {
+  let fallback: ReturnType<typeof tryWidth> | null = null;
+  function tryWidth(picW: number, allowWrap: boolean) {
+    const b = boxes(picW);
+    for (let px = 64; px >= 28; px -= 4) {
+      const w = wrap(lines, px, b.words.w, measure);
+      if (!allowWrap && w.rows.length > lines.length) continue;
+      if (w.ok && w.height <= b.words.h) return { ...b, px, ...w };
+    }
+    return null;
+  }
+  // Keep each of the page's lines whole if the words can stay big; a sentence
+  // broken over two rows is harder to read than one a little smaller.
+  for (const picW of PICTURE_WIDTHS) {
+    const r = tryWidth(picW, false);
+    if (r && r.px >= 44) return r;
+  }
+  // Otherwise the fewest rows that keep the words at a readable size, with the
+  // bigger picture when two are equal.
+  let best: ReturnType<typeof tryWidth> = null;
+  for (const picW of PICTURE_WIDTHS) {
+    const r = tryWidth(picW, true);
+    fallback ??= r;
+    if (r && r.px >= MIN_WORDS_PX && (!best || r.rows.length < best.rows.length)) best = r;
+  }
+  if (best) return best;
+  return fallback ?? { ...boxes(PICTURE_WIDTHS[0]), px: 28, ...wrap(lines, 28, boxes(PICTURE_WIDTHS[0]).words.w, measure) };
+}
+
+async function loadImage(url: string): Promise<HTMLImageElement> {
+  const img = new Image();
+  img.src = url;
+  await img.decode();
+  return img;
+}
+
+function tile(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, fill: string) {
+  ctx.fillStyle = fill;
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 16);
+  ctx.fill();
+  ctx.stroke();
+}
+
+/** Draw one page as StoryJar will show it. Returns a JPEG data URL. */
+export async function composePage(art: PageArt): Promise<string> {
+  await Promise.all([document.fonts.load(`700 64px ${FONT}`), document.fonts.load(`400 40px ${FONT}`)]);
   const scale = 2;
   const canvas = document.createElement("canvas");
   canvas.width = PAGE_W * scale;
   canvas.height = PAGE_H * scale;
   const ctx = canvas.getContext("2d")!;
+  ctx.scale(scale, scale);
   ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  if (!pic.url) return canvas.toDataURL("image/jpeg", 0.85);
-  const img = new Image();
-  img.src = pic.url;
-  await img.decode();
-  const box = pictureBox(pic.lines);
-  const fit = Math.min(box.w / img.naturalWidth, box.h / img.naturalHeight);
-  const w = img.naturalWidth * fit, h = img.naturalHeight * fit;
-  ctx.drawImage(img, (box.x + (box.w - w) / 2) * scale, (box.y + (box.h - h) / 2) * scale, w * scale, h * scale);
+  ctx.fillRect(0, 0, PAGE_W, PAGE_H);
+  ctx.fillStyle = INK;
+  ctx.textBaseline = "top";
+  ctx.textAlign = "center";
+  const mid = PAGE_W / 2;
+
+  if (art.kind === "story") {
+    const measure = (t: string, px: number) => { ctx.font = `700 ${px}px ${FONT}`; return ctx.measureText(t).width; };
+    const lay = storyLayout(art.lines, measure);
+    if (art.url) {
+      const img = await loadImage(art.url);
+      const b = lay.picture;
+      const fit = Math.min(b.w / img.naturalWidth, b.h / img.naturalHeight);
+      const w = img.naturalWidth * fit, h = img.naturalHeight * fit;
+      ctx.drawImage(img, b.x + (b.w - w) / 2, b.y + (b.h - h) / 2, w, h);
+    }
+    ctx.font = `700 ${lay.px}px ${FONT}`;
+    ctx.fillStyle = INK;
+    let y = lay.words.y + (lay.words.h - lay.height) / 2;
+    lay.rows.forEach((r, i) => {
+      if (i > 0 && lay.lineOf[i] !== lay.lineOf[i - 1]) y += lay.px * 0.4;
+      ctx.fillText(r, lay.words.x + lay.words.w / 2, y + lay.px * 0.15);
+      y += lay.px * 1.3;
+    });
+  } else {
+    // Before you read, for the pupil: the sounds as tiles, then words to sound
+    // out, then the tricky words. Laid out from the top of the safe area down.
+    let y = SAFE.top + 2;
+    ctx.font = `700 40px ${FONT}`;
+    ctx.fillText("Before you read", mid, y);
+    y += 58;
+    const label = (t: string) => { ctx.font = `400 24px ${FONT}`; ctx.fillStyle = "#4a5160"; ctx.fillText(t, mid, y); ctx.fillStyle = INK; y += 34; };
+    label("Say the sounds.");
+    const size = 84, gap = 16;
+    ctx.font = `700 56px ${FONT}`;
+    const widths = art.sounds.map((s) => Math.max(size, ctx.measureText(s).width + 34));
+    let x = mid - (widths.reduce((a, b) => a + b, 0) + gap * (widths.length - 1)) / 2;
+    art.sounds.forEach((s, i) => {
+      tile(ctx, x, y, widths[i], size, "#fff7e0");
+      ctx.fillStyle = INK;
+      ctx.font = `700 56px ${FONT}`;
+      ctx.fillText(s, x + widths[i] / 2, y + 10);
+      x += widths[i] + gap;
+    });
+    y += size + 20;
+    if (art.words.length) {
+      label("Sound out the words.");
+      ctx.font = `700 44px ${FONT}`;
+      ctx.fillText(art.words.join("     "), mid, y);
+      y += 62;
+    }
+    if (art.tricky.length) {
+      label("Tricky words. You just know these.");
+      ctx.font = `700 44px ${FONT}`;
+      ctx.fillStyle = "#b3261e";
+      ctx.fillText(art.tricky.join("     "), mid, y);
+    }
+  }
   return canvas.toDataURL("image/jpeg", 0.85);
 }
 
@@ -107,20 +271,18 @@ export type SendResult =
 
 type Fetch = (input: string, init?: RequestInit) => Promise<Response>;
 
-/** Build the pictures, send the book, and say where it landed. */
+/** Draw the pages, send the book, and say where it landed. */
 export async function sendToStoryjar(
   draft: ActivityDraft,
-  compose: (p: ActivityPicture) => Promise<string> = composePage,
+  compose: (p: PageArt) => Promise<string> = composePage,
   fetcher: Fetch = (i, init) => fetch(i, init),
 ): Promise<SendResult> {
-  let pageContent: Record<string, unknown>[];
+  let pageContent: { image: { source: string; alt: string } }[];
   try {
-    pageContent = draft.pageContent.map((c) => ({ ...c }));
-    for (const pic of draft.pictures) {
-      pageContent[pic.page].image = { source: await compose(pic), alt: pic.alt.slice(0, 300) };
-    }
+    pageContent = [];
+    for (const art of draft.pages) pageContent.push({ image: { source: await compose(art), alt: art.alt } });
   } catch {
-    return { ok: false, message: "A picture in this book could not be prepared. Reload the page and try again." };
+    return { ok: false, message: "A page of this book could not be prepared. Reload the page and try again." };
   }
   let res: Response;
   try {

@@ -22,4 +22,4 @@ Spelljar (`theteepeenetwork/spelljar`) is the sibling app. Copy its stack, its s
 5. Class view: import a class from StoryJar, set each child's level, and suggest the next book.
 
 ## Definition of done for a book
-Passes the checker at its target level, fits StoryJar's limits, every page has a picture, the quiz has 4 to 6 questions with at least one "why" or "how" question, and it has been read aloud once to check it sounds like a story.
+Passes the checker at its target level, fits StoryJar's limits, every page has a picture, the quiz has 4 or 6 questions with at least one "why" or "how" question and no page numbers, every page sits inside the pupil's safe area (SPEC §5a), and it has been read aloud once to check it sounds like a story.

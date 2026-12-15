@@ -74,5 +74,6 @@ Picture: Tim sits in the pot with a giant red bun stuck on his head, furious. Pi
 1. Why is Pip sad at the start? — **He has no hat** / He is hot / He has no pot
 2. What does Meg put in the pot first? — **a sock** / a bell / a bun / a cat
 3. What comes out of the pot? — **a sock hat** / a big cake / a red cat
-4. Why is Pip not sad on page 7? — **He has a hat** / He had a nap / He got a bun
+4. Why is Pip not sad any more? — **He has a hat** / He had a nap / He got a bun
 5. How does Tim feel at the end? Why? — **Mad, because he has a bun on his head** / Happy, because he has a hat / Sad, because the pot is hot
+6. Who ends up with a bun on his head? — **Tim the cat** / Pip / Meg
