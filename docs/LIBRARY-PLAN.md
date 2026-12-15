@@ -21,12 +21,12 @@ Working titles, 15 December 2026. Every title passes the checker at its step. �
 
 | Step | New sounds | Series | Book |
 |---|---|---|---|
-| 2.1 | s a t p | Tap! Tap! | Sat! |
-| 2.1 | | Tap! Tap! | Tap, Tap, Pat! |
-| 2.2 | i n m d | Tap! Tap! | Sam in a Tin |
-| 2.2 | | Tap! Tap! | Mad Dad |
-| 2.3 | g o c k | Tap! Tap! | A Dog in a Pot |
-| 2.3 | | Tap! Tap! | Kit Got a Cod |
+| 2.1 | s a t p | Tap! Tap! | Sat! ✓ |
+| 2.1 | | Tap! Tap! | Tap, Tap, Pat! ✓ |
+| 2.2 | i n m d | Tap! Tap! | Sam in a Tin ✓ |
+| 2.2 | | Tap! Tap! | Mad Dad ✓ |
+| 2.3 | g o c k | Tap! Tap! | A Dog in a Pot ✓ |
+| 2.3 | | Tap! Tap! | Kit Got a Cod ✓ |
 | 2.4 | ck e u r | Meg's Pot | Meg and the Red Rug |
 | 2.4 | | Gus the Bug | Gus in a Cup |
 | 2.4 | | Nan and Ted | Ted Can Run |
