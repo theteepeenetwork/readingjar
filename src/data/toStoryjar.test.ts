@@ -16,7 +16,11 @@ describe("a book as a StoryJar activity", () => {
       expect(a.pageContent[0].heading).toBe("Before you read");
       expect(a.pageContent[0].passage).not.toMatch(/\*/);
       expect(a.pageContent).toHaveLength(book.pages.length + 1);
-      expect(a.pictures.map((p) => p.page)).toEqual(book.pages.map((_, i) => i + 1));
+      // Every page up to the last story page has a background, with no gap
+      // (StoryJar blanks everything after the first page without one).
+      expect(a.pictures.map((p) => p.page)).toEqual([0, ...book.pages.map((_, i) => i + 1)]);
+      expect(a.pictures[0].url).toBeUndefined();
+      expect(a.pictures.slice(1).every((p) => p.url)).toBe(true);
       expect(a.pageContent.length + Math.ceil(a.questions.length / 2)).toBeLessThanOrEqual(30);
       for (const c of a.pageContent) expect((c.passage ?? "").length).toBeLessThanOrEqual(2000);
       for (const q of a.questions) {
@@ -54,7 +58,7 @@ describe("sending to StoryJar", () => {
     expect(sent!.url).toBe(STORYJAR_BOOKS);
     expect((sent!.init!.headers as Record<string, string>)["content-type"]).toBe("application/json");
     const body = JSON.parse(String(sent!.init!.body));
-    expect(body.page_content.filter((c: { image?: unknown }) => c.image)).toHaveLength(tapTap[0].pages.length);
+    expect(body.page_content.filter((c: { image?: unknown }) => c.image)).toHaveLength(tapTap[0].pages.length + 1);
   });
 
   it("says when the teacher is signed out, and passes StoryJar's own words on", async () => {

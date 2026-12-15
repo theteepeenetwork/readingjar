@@ -42,7 +42,8 @@ export function pictureBox(lines: number) {
 
 const plain = (s: string) => s.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\*([^*]+)\*/g, "$1").trim();
 
-export interface ActivityPicture { page: number; url: string; lines: number; alt: string }
+/** A page's background. With no `url` it is a plain white page. */
+export interface ActivityPicture { page: number; url?: string; lines: number; alt: string }
 export interface ActivityDraft {
   slug: string;
   title: string;
@@ -59,7 +60,11 @@ export function bookToActivity(book: Book, seriesTitle = book.series): ActivityD
   const pageContent: ActivityDraft["pageContent"] = [
     { heading: "Before you read", passage: book.preRead.map(plain).join("\n") },
   ];
-  const pictures: ActivityPicture[] = [];
+  // StoryJar keeps page backgrounds as one unbroken list from page 1: a page
+  // with none ends the list, and every page after it is made blank. So the
+  // "Before you read" page gets a plain white background, or the story pages'
+  // pictures after it would be dropped.
+  const pictures: ActivityPicture[] = [{ page: 0, lines: 1, alt: "A plain white page." }];
   for (const p of book.pages) {
     pageContent.push({ heading: p.text.join("\n") });
     const url = pictureFor(book.slug, p.number);
@@ -78,9 +83,6 @@ export function bookToActivity(book: Book, seriesTitle = book.series): ActivityD
 
 /** Draw one picture onto a StoryJar page, below its words. Browser only. */
 export async function composePage(pic: ActivityPicture): Promise<string> {
-  const img = new Image();
-  img.src = pic.url;
-  await img.decode();
   const scale = 2;
   const canvas = document.createElement("canvas");
   canvas.width = PAGE_W * scale;
@@ -88,6 +90,10 @@ export async function composePage(pic: ActivityPicture): Promise<string> {
   const ctx = canvas.getContext("2d")!;
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
+  if (!pic.url) return canvas.toDataURL("image/jpeg", 0.85);
+  const img = new Image();
+  img.src = pic.url;
+  await img.decode();
   const box = pictureBox(pic.lines);
   const fit = Math.min(box.w / img.naturalWidth, box.h / img.naturalHeight);
   const w = img.naturalWidth * fit, h = img.naturalHeight * fit;
