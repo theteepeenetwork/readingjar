@@ -5,8 +5,8 @@ You are building Readingjar, the reading app in the StoryJar family (StoryJar, S
 Spelljar (`theteepeenetwork/spelljar`) is the sibling app. Copy its stack, its server, its StoryJar sign-in and its tokens rather than inventing new ones.
 
 ## Rules that are easy to break
-- **Decodable means decodable.** A book for Sounds-Write unit N may only use the code taught up to unit N, plus that unit's agreed tricky words. The checker in SPEC §4 decides, not the writer. A book with a flagged word cannot be published, only saved as a draft.
-- **Original stories only.** Never copy text, characters or pictures from Sounds-Write's own readers or any other published scheme. Unit numbers and the code they teach are facts; the books are ours.
+- **Decodable means decodable.** A book at a level may only use the code (GPCs) taught up to that level, plus that level's tricky words. Levels are scheme-neutral: Letters and Sounds phases by default, other schemes via `data/schemes/`. Never hard-code a scheme. The checker in SPEC §4 decides, not the writer. A book with a flagged word cannot be published, only saved as a draft.
+- **Original stories only.** Never copy text, characters or pictures from any published scheme's readers. Phase and unit structures and the code they teach are facts; the books are ours.
 - **Books are StoryJar activities.** Readingjar writes, checks and organises books; children read them in StoryJar. Readingjar has no pupil reading screen in v1.
 - **Respect StoryJar's limits** (SPEC §5): a passage is at most 2000 characters, a question prompt at most 300, 2 to 4 options of at most 120 characters, at most 2 MB a picture and 10 MB a book.
 - **Same characters, same look.** Every picture of a series character is made from that character's reference sheet in the series bible.
@@ -16,10 +16,10 @@ Spelljar (`theteepeenetwork/spelljar`) is the sibling app. Copy its stack, its s
 
 ## Suggested build order
 1. Copy Spelljar's skeleton: Vite + React + TypeScript, `server.mjs`, base path `/readingjar/`, tokens, base components, StoryJar sign-in.
-2. Data: the unit map (`data/sounds-write-units.json`), tricky words, and the decodability checker with unit tests. This is the core; build it before any screen.
+2. Data: the GPC list and progressions (`data/phonics-code.json`, `data/schemes/`), the word map, tricky words, and the decodability checker with unit tests. This is the core; build it before any screen.
 3. Library: series, books, pages and quizzes, with the checker running live in the book editor.
 4. Publish a book to StoryJar as an activity, and update it when the book changes.
-5. Class view: import a class from StoryJar, set each child's unit, and suggest the next book.
+5. Class view: import a class from StoryJar, set each child's level, and suggest the next book.
 
 ## Definition of done for a book
-Passes the checker at its unit, fits StoryJar's limits, every page has a picture, the quiz has 4 to 6 questions with at least one "why" or "how" question, and it has been read aloud once to check it sounds like a story.
+Passes the checker at its target level, fits StoryJar's limits, every page has a picture, the quiz has 4 to 6 questions with at least one "why" or "how" question, and it has been read aloud once to check it sounds like a story.

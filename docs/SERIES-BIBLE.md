@@ -14,7 +14,7 @@ How Readingjar series work, and the first four pitches. Pitches are drafts for t
 ## Series rules
 
 - A series has its own cast of 2 to 4 characters, its own setting and one genre.
-- Character names must be decodable at the series' first unit.
+- Character names must be decodable at the series' first level.
 - Each character has a reference sheet: written look, one line of personality, catchphrase, and a reference picture all later pictures are made from.
 
 ## Starter pitches
@@ -31,4 +31,4 @@ Twins **Sam** and **Fran** and their grumpy dog **Hex** find a muddy map in the 
 ### 4. Fact books: *Ask Doc Fox*
 **Doc Fox**, a know-it-all fox in a lab coat, answers questions sent in by animals ("Why can't I fly?" asks a hen). Each book is a real fact book on one topic (frogs, the moon, volcanoes, teeth) told through the questions. Best started at the extended code (SPEC §10.6).
 
-Names above are chosen to be short and decodable early; check each against the unit map before writing.
+Names above are chosen to be short and decodable early; check each against the target level before writing.

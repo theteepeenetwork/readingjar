@@ -1,0 +1,8 @@
+{
+  "_note": "DRAFT. Maps Sounds-Write units onto GPC ids. Fill from the school's Sounds-Write materials; do not guess. Unit 46 (/r/) is confirmed from an existing StoryJar activity.",
+  "scheme": "Sounds-Write",
+  "levels": [
+    { "id": "sw-1", "label": "Unit 1", "stage": "initial", "newGpcs": [], "trickyWords": [], "verified": false },
+    { "id": "sw-46", "label": "Unit 46", "stage": "extended", "title": "Extended Code /r/", "newGpcs": [], "trickyWords": [], "verified": false }
+  ]
+}
