@@ -8,6 +8,9 @@ How Readingjar series work, and the first four pitches. Pitches are drafts for t
 - **A funny or surprising turn** at least once per book, and an ending that pays off.
 - **Characters with one clear want and one flaw** that children can predict and laugh at.
 - **Repeated phrases** children can join in with (a catchphrase per character).
+- **Built for reading aloud with expression:** speech in every book, a refrain children can join in with, and a mix of ! ? and … (Read 2 is the prosody read).
+- **Pictures carry jokes, not words.** A picture can be funnier than the text, but it must never be the only way to work out a word or answer a quiz question.
+- **One or two vocabulary words** per book, chosen for the pre-read page.
 - **Decodable without sounding decodable.** If a sentence sounds like a word list, rewrite it.
 - **Each book stands alone**, but the series has a thread (a quest, a mystery, a collection) that pulls children to the next one.
 
@@ -17,6 +20,7 @@ How Readingjar series work, and the first four pitches. Pitches are drafts for t
 - Genres are open: fairytale, sci-fi, adventure, fact books, funny, mystery, animal, everyday, poems and anything else that works. Aim for at least four genres per phase.
 - A series lives at **one phase** (or two neighbouring phases at most). When children move up, they meet new series with new casts.
 - A series has its own cast of 2 to 4 characters, its own setting and one genre.
+- Each series gets a **read-to-me companion** later: a richer story the teacher reads aloud, so children meet the characters before reading about them.
 - Character names must be decodable at the series' first level.
 - Each character has a reference sheet: written look, one line of personality, catchphrase, and a reference picture all later pictures are made from.
 

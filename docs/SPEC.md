@@ -1,6 +1,6 @@
 # Readingjar: product and build spec
 
-Version 0.1 · 15 December 2026 · Draft for the owner's edits
+Version 0.2 · 15 December 2026 · Draft for the owner's edits. Evidence behind the design: `docs/RESEARCH.md`.
 
 ---
 
@@ -23,14 +23,18 @@ Readingjar is where the library is **written, checked, organised and assigned fr
 ```
 Gpc         { id: "sound:spelling" }                       // e.g. "k:ck", "ai:a-e". The unit of decodability.
 Progression { id, scheme: "letters-and-sounds"|"sounds-write"|..., levels: Level[] }
-Level       { id, label ("Phase 3", "Unit 12"), newGpcs[], trickyWords[], verified }
+Level       { id, label ("Phase 3", "Unit 12"), steps: Step[], trickyWords[], verified }
+Step        { id, label ("Phase 3 · step 2"), newGpcs[] }   // follows the GPC teaching order, so books run "alongside or a little behind" teaching
             // data/phonics-code.json (default) and data/schemes/*.json. Code allowed at a level = all newGpcs of that level and earlier ones.
 Series      { id, title, genre: fairytale|scifi|adventure|facts|..., blurb, cast: CharacterId[], levelRange: [from, to], status: draft|live }
 Character   { id, seriesId, name, oneLine, look (written description), referenceImage (asset), voiceNotes }
-Book        { id, seriesId, order, title, gpcsUsed[], trickyWordsUsed[],   // computed by the checker
+Book        { id, seriesId, order, title, preRead: PreRead, readGuide: ReadGuide, gpcsUsed[], trickyWordsUsed[],   // computed by the checker
               level (derived per progression: the earliest level that covers gpcsUsed), pages: Page[], quiz: Question[], status: draft|checked|published,
               storyjarActivityId?, publishedAt?, checkReport }
+PreRead     { focusGpcs[], trickyWords[], vocabulary: { word, childFriendlyMeaning }[1..2] }   // first StoryJar page
 Page        { heading?, text, picture: { asset, alt }, pictureBrief }   // one page = one StoryJar page
+ReadGuide   { decoding: string, prosody: string, comprehension: string }   // teacher notes for the three reads
+Companion   { seriesId, title, text, pictures }   // "read to me" story for adults, not decodable, same characters
 Question    { prompt, options[2..4] (text or picture), correct, kind: retrieval|inference|vocabulary|sequence }
 CheckReport { progression, level, flaggedWords: { word, page, reason: "code from unit N" | "unknown word" }[], trickyWordsUsed[], wordCount }
 ClassLink   { storyjarClassId, name, pupils: { storyjarPupilId, firstName, level }[], progression }   // read from StoryJar; school picks its progression, teacher sets each child's level
@@ -71,6 +75,15 @@ Splitting words into sound-spelling pairs is the hard part and must not be guess
 
 ---
 
+## 4a. Built for three reads (RESEARCH.md B to F)
+
+- Every book is read three times in a week: **Read 1 decoding, Read 2 expression (prosody), Read 3 comprehension**. The same book then goes home to re-read.
+- **Pre-read page** first: the focus sounds, the tricky words, and one or two vocabulary words with child-friendly meanings.
+- **Write for expression:** speech, a refrain to join in with, and varied punctuation in every book. The read guide gives the teacher one prosody focus (for example "make Pip sound sad, then happy").
+- **Pictures support the story, never the words.** No picture shows a word the child should decode, and every quiz question is answerable from the text.
+- **Tricky words stay scarce:** the checker warns when a book uses more than 3 different tricky words.
+- Matched at **step** level (a few GPCs at a time), not only phase level.
+
 ## 5. A book in StoryJar
 
 Each book publishes as one StoryJar activity:
@@ -80,7 +93,8 @@ Each book publishes as one StoryJar activity:
 | Book title | `title` |
 | "Read each page. Then answer the questions at the end." | `instructions` (read aloud to KS1; at most 500 characters) |
 | Tags | `Reading`, the level in each progression (`Phase 3`, and `Sounds-Write`, `Unit N` for schools using it), the series title, the genre |
-| Each page | one entry in `page_content`: `{ heading?, passage, image }` |
+| Pre-read | page 1 of `page_content`: heading "Before you read", the focus sounds, tricky words and vocabulary |
+| Each story page | one entry in `page_content`: `{ heading?, passage, image }` |
 | Quiz | `questions`, placed on the pages after the story |
 
 Limits to respect: passage at most 2000 characters a page, question prompt at most 300, 2 to 4 options of at most 120 characters, pictures as PNG/JPEG/WebP data, at most 2 MB a picture and 10 MB a book. Early-level quizzes should use picture options where it helps.
@@ -123,8 +137,10 @@ Same as Spelljar: Vite + React + TypeScript single-page app, `server.mjs` on Rai
 
 ## 9. Later
 
+- **Read-to-me companions** per series (RESEARCH.md G): richer stories for the adult to read aloud, building vocabulary and attachment to the characters. High priority after v1.
+- **Bridging series** from late Phase 5 and Phase 6, with more natural language, so children leave decodable text on time.
 - **Spelljar link:** words a child gets wrong in a book's quiz, or tricky words from the book, added to that child's Spelljar practice.
-- **Read-aloud recording** on the last page, reviewed in StoryJar's approval queue.
+- **Read-aloud recording** on the last page, reviewed in StoryJar's approval queue, with words read correctly per minute shown to the teacher as a trend, never to the child as a race.
 - **Audio narration** for the first read.
 - **Home reading:** the same books sent home, parents log reads, marbles fill a jar.
 - **Beyond phonics:** book bands and VIPERS-style comprehension.
@@ -138,4 +154,5 @@ Same as Spelljar: Vite + React + TypeScript single-page app, `server.mjs` on Rai
 3. **Pictures:** generated (consistent characters from reference sheets), drawn, or a mix? Who signs off each picture?
 4. **Series length:** how many books in a series, and how many units it should span.
 5. **Quiz placement:** all questions at the end (owner's brief), or one question after some pages, as in "Harry Crashes His Lorry"?
+7. **Steps within phases:** use the default step split in `data/phonics-code.json`, or take the steps from each scheme's own order only?
 6. **Fact books:** decodable non-fiction is harder to write at early units. Start fact books from the extended code only?
