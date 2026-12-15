@@ -1,0 +1,25 @@
+{
+  "_note": "DRAFT. Structure only. Fill each unit's new code and tricky words from the school's Sounds-Write materials before any book is published. Do not guess. Unit 46 (/r/) is confirmed from an existing StoryJar activity.",
+  "scheme": "Sounds-Write",
+  "units": [
+    {
+      "unit": 1,
+      "stage": "initial",
+      "title": "",
+      "newCode": [],
+      "trickyWords": [],
+      "verified": false
+    },
+    {
+      "unit": 46,
+      "stage": "extended",
+      "title": "Extended Code /r/",
+      "sound": "r",
+      "newCode": [
+        { "sound": "r", "spellings": [] }
+      ],
+      "trickyWords": [],
+      "verified": false
+    }
+  ]
+}
