@@ -13,9 +13,25 @@ How Readingjar series work, and the first four pitches. Pitches are drafts for t
 
 ## Series rules
 
+- **Several series per phase, in a mix of genres** (decided 15 Dec 2026). Fluency comes from reading lots of text at the same level, so each phase gets many series rather than one long ladder. A child can finish a series and pick up another at the same phase.
+- Genres are open: fairytale, sci-fi, adventure, fact books, funny, mystery, animal, everyday, poems and anything else that works. Aim for at least four genres per phase.
+- A series lives at **one phase** (or two neighbouring phases at most). When children move up, they meet new series with new casts.
 - A series has its own cast of 2 to 4 characters, its own setting and one genre.
 - Character names must be decodable at the series' first level.
 - Each character has a reference sheet: written look, one line of personality, catchphrase, and a reference picture all later pictures are made from.
+
+## Trial books (15 December 2026)
+
+In `books/`, each checked with `scripts/check-books.mjs`:
+
+| Phase | Series | Genre | Book |
+|---|---|---|---|
+| 2 | Meg's Pot | fairytale | The Sock Hat |
+| 2 | Dot and Bud | adventure | The Map in the Tin |
+| 3 | Zip's Moon Shop | sci-fi | Hat On! |
+| 3 | Ask Doc Fox | facts | Up to the Moon |
+
+Known limit of the prototype checker: it splits words by letters, so it cannot tell how a word is said. It would pass "her" or "chew" at Phase 2 because h-e-r and ch-e-w split into Phase 2 and 3 letters. Those were caught by hand. The real checker uses the hand-checked word map (SPEC §4).
 
 ## Starter pitches
 
