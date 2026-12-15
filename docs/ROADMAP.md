@@ -23,10 +23,10 @@ Each phase gets **at least four series in different genres**. Each series is **4
 1. **Finish the trial (now).** Make pictures for the four trial books, put them in StoryJar as draft activities, read them with real children, and change the template from what we learn.
 2. **Phase 3, all steps.** It is the longest phase, used across Reception and Year 1, and by Year 2 catch-up groups. Four series of 5–6 books each: about 22 books.
 3. **Phase 2, steps 4–5, plus the *Tap! Tap!* first books.** About 16 books, many of them very short.
-4. **Phase 5.** The core of Year 1 and the phonics screening check year, so it goes before Phase 4 if your classes need it sooner.
+4. **Phase 5.** The core of Year 1 and the phonics screening check year.
 5. **Phase 4.**
 6. **Bridging series.**
 
 Each wave runs: pitch the series, write book 1 of each and the read-to-me companion, check them with children, then write the rest.
 
-This order assumes the library serves Reception to Year 1 first. If your own Year 2 class (mostly Phases 5 and 6, plus catch-up readers) is the first real audience, move Phase 5 up to step 2.
+Readingjar is a universal programme for any school, so the order follows the phonics progression and how many children use each phase, not any one class.

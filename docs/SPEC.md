@@ -26,7 +26,9 @@ Progression { id, scheme: "letters-and-sounds"|"sounds-write"|..., levels: Level
 Level       { id, label ("Phase 3", "Unit 12"), steps: Step[], trickyWords[], verified }
 Step        { id, label ("Phase 3 · step 2"), newGpcs[] }   // follows the GPC teaching order, so books run "alongside or a little behind" teaching
             // data/phonics-code.json (default) and data/schemes/*.json. Code allowed at a level = all newGpcs of that level and earlier ones.
-Series      { id, title, genre: fairytale|scifi|adventure|facts|..., blurb, cast: CharacterId[], levelRange: [from, to], status: draft|live }
+Series      { id, title, genre: fairytale|scifi|adventure|facts|..., blurb, artStyle: ArtStyle, cast: CharacterId[], levelRange: [from, to], status: draft|live }
+ArtStyle    { name, medium ("cut-paper collage", "chunky ink and watercolour"...), palette[], line, lighting, composition rules,
+              styleReferences: asset[] (3 to 6 approved images), promptTemplate, lockedAt }   // set once per series, then locked
 Character   { id, seriesId, name, oneLine, look (written description), referenceImage (asset), voiceNotes }
 Book        { id, seriesId, order, title, preRead: PreRead, readGuide: ReadGuide, gpcsUsed[], trickyWordsUsed[],   // computed by the checker
               level (derived per progression: the earliest level that covers gpcsUsed), pages: Page[], quiz: Question[], status: draft|checked|published,
@@ -74,6 +76,14 @@ Rules for the report:
 Splitting words into sound-spelling pairs is the hard part and must not be guessed by code. v1 uses a hand-checked map. A drafting helper may **suggest** splits for a new word, but a person confirms each one.
 
 ---
+
+## 3a. Art style per series (owner's rule, 15 Dec 2026)
+
+- **Every series has its own art style, and the style never changes within a series.** Different series should look clearly different from each other on the shelf.
+- Before any book in a series is illustrated, the series gets an **art style sheet**: medium, palette, line, lighting and composition rules, a prompt template, and 3 to 6 approved style reference images. The owner approves it, and then it is locked.
+- Every character also has a **character sheet** (front, side, a few expressions) drawn in the series style. Every picture is made from the style sheet plus the character sheets, never from a text prompt alone.
+- Pictures are checked against the style references before publishing: same palette, same proportions, same outfits. A picture that drifts is redone, not accepted.
+- A style can only change for a whole series at once (all books redone), never for one book.
 
 ## 4a. Built for three reads (RESEARCH.md B to F)
 
@@ -151,7 +161,7 @@ Same as Spelljar: Vite + React + TypeScript single-page app, `server.mjs` on Rai
 
 1. **Levels.** Decided 15 Dec 2026: scheme-neutral, Letters and Sounds phases as the default label. Still needed: the Sounds-Write unit map (`data/schemes/sounds-write.json`) from the school's materials, and which phase the first series targets.
 2. **Where books live in StoryJar:** the owner's library only, or the shared ready-made library for all teachers?
-3. **Pictures:** generated (consistent characters from reference sheets), drawn, or a mix? Who signs off each picture?
+3. **Pictures:** each series has its own locked art style (decided). Still open: generated, drawn, or a mix, and who signs off each picture?
 4. **Series length:** how many books in a series, and how many units it should span.
 5. **Quiz placement:** all questions at the end (owner's brief), or one question after some pages, as in "Harry Crashes His Lorry"?
 7. **Steps within phases:** use the default step split in `data/phonics-code.json`, or take the steps from each scheme's own order only?

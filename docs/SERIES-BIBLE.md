@@ -22,6 +22,7 @@ How Readingjar series work, and the first four pitches. Pitches are drafts for t
 - A series has its own cast of 2 to 4 characters, its own setting and one genre.
 - Each series gets a **read-to-me companion** later: a richer story the teacher reads aloud, so children meet the characters before reading about them.
 - Character names must be decodable at the series' first level.
+- **Each series has its own art style, kept for every book in it** (SPEC §3a). Approve the style sheet before illustrating book 1.
 - Each character has a reference sheet: written look, one line of personality, catchphrase, and a reference picture all later pictures are made from.
 
 ## Trial books (15 December 2026)
@@ -40,6 +41,17 @@ Rewritten the same day to follow `docs/RESEARCH.md`: each has a "Before you read
 The order of the rest of the library is in `docs/ROADMAP.md`.
 
 Known limit of the prototype checker: it splits words by letters, so it cannot tell how a word is said. It would pass "her" or "chew" at Phase 2 because h-e-r and ch-e-w split into Phase 2 and 3 letters. Those were caught by hand. The real checker uses the hand-checked word map (SPEC §4).
+
+## Proposed art styles for the trial series
+
+Deliberately different from each other, so each series is recognisable on the shelf. To approve before any pictures are made.
+
+| Series | Style |
+|---|---|
+| Meg's Pot | Cosy storybook: soft gouache, warm oranges, plums and greens, wobbly hand-drawn ink outlines, crooked cottage interiors |
+| Dot and Bud | Muddy, energetic crayon and pencil on textured paper, earthy browns and bright red accents, lots of movement lines |
+| Zip's Moon Shop | Retro sci-fi: flat shapes, bold teal, orange and cream, halftone dots, simple geometric robots and aliens |
+| Ask Doc Fox | Clean field-guide look: crisp line art with flat watercolour wash, labelled diagrams, white backgrounds, a hint of photo realism for real things |
 
 ## Starter pitches
 

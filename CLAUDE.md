@@ -9,7 +9,7 @@ Spelljar (`theteepeenetwork/spelljar`) is the sibling app. Copy its stack, its s
 - **Original stories only.** Never copy text, characters or pictures from any published scheme's readers. Phase and unit structures and the code they teach are facts; the books are ours.
 - **Books are StoryJar activities.** Readingjar writes, checks and organises books; children read them in StoryJar. Readingjar has no pupil reading screen in v1.
 - **Respect StoryJar's limits** (SPEC §5): a passage is at most 2000 characters, a question prompt at most 300, 2 to 4 options of at most 120 characters, at most 2 MB a picture and 10 MB a book.
-- **Same characters, same look.** Every picture of a series character is made from that character's reference sheet in the series bible.
+- **One art style per series, held for the whole series.** Each series has a locked art style sheet and character sheets (SPEC §3a). Every picture is made from them; a picture that drifts from the style is redone. Series should look different from each other.
 - **Privacy:** Readingjar stores no child data in v1. Classes and pupils stay in StoryJar.
 - **UK English** everywhere, and UK primary vocabulary: pupils, Year 2, phonics phase, tricky words.
 - **Same fonts and tokens as Spelljar.** Figtree for the interface, Nunito for headings and buttons, Andika for any text a child reads.
