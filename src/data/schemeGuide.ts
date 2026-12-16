@@ -5,7 +5,19 @@
 
 export interface SchemeCell { match: string; note: string }
 export interface SchemeColumn { id: string; name: string; units: string }
-export interface SchemeRow { phase: string; teaches: string; cells: Record<string, SchemeCell> }
+export interface SchemeRow { phaseId: string; cells: Record<string, SchemeCell> }
+
+/**
+ * The progression this guide was written against: each step's id and new
+ * spellings, from data/phonics-code.json. schemeGuide.test.ts fails when the
+ * progression changes, so the guide is re-read and this snapshot updated with it.
+ */
+export const CHECKED_AGAINST: Record<string, string> = {
+  "ls-2.1": "s a t p", "ls-2.2": "i n m d", "ls-2.3": "g o c k", "ls-2.4": "ck e u r", "ls-2.5": "h b f ff l ll ss",
+  "ls-3.1": "j v w x", "ls-3.2": "y z zz qu", "ls-3.3": "ch sh th ng", "ls-3.4": "ai ee igh oa", "ls-3.5": "oo ar or ur", "ls-3.6": "ow oi ear", "ls-3.7": "air ure er",
+  "ls-4.1": "", "ls-4.2": "", "ls-4.3": "",
+  "ls-5.1": "ay ou ie ea", "ls-5.2": "oy ir ue aw", "ls-5.3": "wh ph ew oe au ey", "ls-5.4": "a-e e-e i-e o-e u-e",
+};
 
 export const SCHEMES: SchemeColumn[] = [
   { id: "lw", name: "Little Wandle", units: "Phases and half terms" },
@@ -16,8 +28,7 @@ export const SCHEMES: SchemeColumn[] = [
 
 export const SCHEME_GUIDE: SchemeRow[] = [
   {
-    phase: "Phase 2",
-    teaches: "s a t p · i n m d · g o c k · ck e u r · h b f ff l ll ss",
+    phaseId: "ls-2",
     cells: {
       lw: { match: "Reception, Autumn 1", note: "Same sounds in the same order. Phase 2 steps 1 to 5 line up week by week." },
       rwi: { match: "Set 1 single letters", note: "Taught in a different order (m a s d t…). Once a child knows the letters up to r, plus ck, they can read every Phase 2 book." },
@@ -26,8 +37,7 @@ export const SCHEME_GUIDE: SchemeRow[] = [
     },
   },
   {
-    phase: "Phase 3",
-    teaches: "j v w x · y z zz qu · ch sh th ng · ai ee igh oa · oo ar or ur · ow oi ear · air ure er",
+    phaseId: "ls-3",
     cells: {
       lw: { match: "Steps 1 to 3: Autumn 2. Steps 4 to 7: Spring 1", note: "Little Wandle calls j to nk part of Phase 2, and adds nk. It teaches sure and pure as tricky words instead of ure." },
       rwi: { match: "Steps 1 to 3: the rest of Set 1. Steps 4 to 7: Set 2, then Set 3", note: "Set 2 teaches ay, ow (blow), ir and oy first. ai, oa, ur, oi, ear, ure and er come in Set 3, so wait for those before steps 4 to 7." },
@@ -36,8 +46,7 @@ export const SCHEME_GUIDE: SchemeRow[] = [
     },
   },
   {
-    phase: "Phase 4",
-    teaches: "No new sounds: words with adjacent consonants (tent, frog, stamp)",
+    phaseId: "ls-4",
     cells: {
       lw: { match: "Reception, Summer 1 and 2", note: "Same: short vowels with adjacent consonants, then long vowels with adjacent consonants." },
       rwi: { match: "No separate stage", note: "Adjacent consonants are blended throughout. Use Phase 4 books once Set 1 and Set 2 are secure." },
@@ -46,8 +55,7 @@ export const SCHEME_GUIDE: SchemeRow[] = [
     },
   },
   {
-    phase: "Phase 5",
-    teaches: "New spellings for known sounds (ay ou ie ea oy ir ue aw wh ph ew oe au ey a-e e-e i-e o-e u-e) and other ways to say them",
+    phaseId: "ls-5",
     cells: {
       lw: { match: "Year 1, Autumn 1 to Summer 2", note: "Same spellings. ay, ou, oy and ea come first, in Autumn 1." },
       rwi: { match: "Sets 2 and 3", note: "ay, ou, oy and ir are in Set 2. ea, aw, ew and the split digraphs (a-e…) are in Set 3. wh, ph, au, ey, oe and ie are met in the Storybooks rather than taught as Speed Sounds." },

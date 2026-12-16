@@ -23,3 +23,6 @@ Spelljar (`theteepeenetwork/spelljar`) is the sibling app. Copy its stack, its s
 
 ## Definition of done for a book
 Passes the checker at its target level, fits StoryJar's limits, every page has a picture, the quiz has 4 or 6 questions with at least one "why" or "how" question and no page numbers, every page sits inside the pupil's safe area (SPEC §5a), and it has been read aloud once to check it sounds like a story.
+
+## Keep the scheme guide in step
+The Progression page's "Using another phonics scheme" table (`src/data/schemeGuide.ts`) is written by hand against the progression. Book counts and each phase's sounds on it come from the data, but the scheme notes do not. Whenever `data/phonics-code.json` changes (steps, sounds, phases), re-read every cell, fix any step numbers or sounds it names, and update `CHECKED_AGAINST`; `schemeGuide.test.ts` fails until you do. Sources and method: `docs/SCHEMES.md`.
