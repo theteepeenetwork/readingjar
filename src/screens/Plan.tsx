@@ -61,7 +61,7 @@ function SchemeTable() {
         <table className="plan schemes">
           <thead><tr>
             <th scope="col">{PROGRESSION_NAME}</th>
-            {SCHEMES.map((c) => <th key={c.id} scope="col">{c.name}<span className="small muted block">{c.units}</span></th>)}
+            {SCHEMES.map((c) => <th key={c.id} scope="col" className={`sch sch-${c.id}`}>{c.name}<span className="small muted block">{c.units}</span></th>)}
           </tr></thead>
           <tbody>{SCHEME_GUIDE.map((row) => {
             const phase = PHASES.find((p) => p.id === row.phaseId)!;
@@ -79,7 +79,7 @@ function SchemeTable() {
                   : "No Readingjar books yet"}</span>
               </th>
               {SCHEMES.map((c) => (
-                <td key={c.id}><b className="block">{row.cells[c.id].match}</b><span className="small">{row.cells[c.id].note}</span></td>
+                <td key={c.id} className={`sch sch-${c.id}`}><b className="block">{row.cells[c.id].match}</b><span className="small">{row.cells[c.id].note}</span></td>
               ))}
             </tr>
             );

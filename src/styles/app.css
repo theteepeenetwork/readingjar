@@ -81,3 +81,11 @@ img.pic { width: 100%; height: 100%; object-fit: contain; background: #fff; padd
 .schemes th, .schemes td { min-width: 190px; }
 .schemes tbody th { min-width: 160px; }
 .schemes td b { margin-bottom: 4px; }
+/* One colour per scheme in the conversion table, tinted so it works light or dark. */
+.sch-lw { --sch: #0F7C78; }
+.sch-rwi { --sch: #6B4BB8; }
+.sch-sw { --sch: #C2570C; }
+.sch-jp { --sch: #B3245A; }
+.schemes td.sch { background: color-mix(in srgb, var(--sch) 9%, transparent); border-left: 4px solid color-mix(in srgb, var(--sch) 45%, transparent); }
+.schemes thead th.sch { background: color-mix(in srgb, var(--sch) 20%, transparent); border-top: 6px solid var(--sch); border-left: 4px solid color-mix(in srgb, var(--sch) 45%, transparent); }
+.schemes td.sch b { color: var(--ink); }
