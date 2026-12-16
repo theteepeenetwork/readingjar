@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BOOKS, seriesOf } from "./library";
-import { bookToActivity, hasAllPictures, MIN_WORDS_PX, pupilPreRead, sendToStoryjar, storyLayout, STORYJAR_BOOKS, SAFE } from "./toStoryjar";
+import { bookToActivity, hasAllPictures, MIN_WORDS_PX, pupilPreRead, sendToStoryjar, storyLayout, STORYJAR_BOOKS, SAFE, wordRows, WORD_ROWS_SPACE } from "./toStoryjar";
 
 const tapTap = BOOKS.filter((b) => b.series === "Tap! Tap!").sort((a, b) => a.order - b.order);
 
@@ -60,6 +60,21 @@ describe("a book as a StoryJar activity", () => {
       }
       expect(lay.height, where).toBeLessThanOrEqual(lay.words.h);
       for (const r of lay.rows) expect(measure(r, lay.px), where).toBeLessThanOrEqual(lay.words.w);
+    }
+  });
+  it("keeps the words to sound out on the page, however many a book has", () => {
+    const measure = (t: string, px: number) => t.length * px * 0.52;
+    const width = SAFE.right - SAFE.left;
+    const nine = ["moon", "far", "dark", "night", "high", "air", "hear", "cow", "now"];
+    const w9 = wordRows(nine, measure);
+    expect(w9.rows).toHaveLength(2);
+    for (const book of [...BOOKS.map((b) => pupilPreRead(b).words), nine]) {
+      if (!book.length) continue;
+      const w = wordRows(book, measure);
+      expect(w.px, book.join(" ")).toBeGreaterThanOrEqual(24);
+      expect(w.rows.join(" ").split(/\s+/)).toEqual(book);
+      expect(w.rows.length * w.rowHeight + 8, book.join(" ")).toBeLessThanOrEqual(WORD_ROWS_SPACE);
+      for (const r of w.rows) expect(measure(r, w.px), r).toBeLessThanOrEqual(width);
     }
   });
 });

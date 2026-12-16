@@ -177,6 +177,37 @@ export function storyLayout(lines: string[], measure: (text: string, px: number)
   return fallback ?? { ...boxes(PICTURE_WIDTHS[0]), px: 28, ...wrap(lines, 28, boxes(PICTURE_WIDTHS[0]).words.w, measure) };
 }
 
+// "Sound out the words" on the Before you read page. One row of 44px words
+// used to run off the page when a book had many focus words (Up to the Moon
+// has nine). Keep one row if the words can stay at 36px or more; otherwise
+// break them onto two balanced rows. Either way the block fits WORD_ROWS_SPACE,
+// which is what is left between the sound tiles and the tricky words.
+const WORD_GAP = "    ";
+export const WORD_ROWS_SPACE = 104;
+const WORD_ROWS_AFTER = 8;
+
+export function wordRows(words: string[], measure: (text: string, px: number) => number) {
+  const width = SAFE.right - SAFE.left;
+  for (let px = 44; px >= 36; px -= 2) {
+    const row = words.join(WORD_GAP);
+    if (measure(row, px) <= width) return { px, rows: [row], rowHeight: 62 - WORD_ROWS_AFTER };
+  }
+  for (let px = 40; px >= 24; px -= 2) {
+    const rowHeight = Math.round(px * 1.2);
+    if (rowHeight * 2 + WORD_ROWS_AFTER > WORD_ROWS_SPACE) continue;
+    // the split that makes the wider of the two rows as narrow as it can be
+    let best: string[] | null = null;
+    let bestW = Infinity;
+    for (let k = 1; k < words.length; k++) {
+      const rows = [words.slice(0, k).join(WORD_GAP), words.slice(k).join(WORD_GAP)];
+      const w = Math.max(...rows.map((r) => measure(r, px)));
+      if (w < bestW) { bestW = w; best = rows; }
+    }
+    if (best && bestW <= width) return { px, rows: best, rowHeight };
+  }
+  return { px: 24, rows: [words.join(WORD_GAP)], rowHeight: 29 };
+}
+
 async function loadImage(url: string): Promise<HTMLImageElement> {
   const img = new Image();
   img.src = url;
@@ -251,9 +282,11 @@ export async function composePage(art: PageArt): Promise<string> {
     y += size + 20;
     if (art.words.length) {
       label("Sound out the words.");
-      ctx.font = `700 44px ${FONT}`;
-      ctx.fillText(art.words.join("     "), mid, y);
-      y += 62;
+      const measure = (t: string, px: number) => { ctx.font = `700 ${px}px ${FONT}`; return ctx.measureText(t).width; };
+      const w = wordRows(art.words, measure);
+      ctx.font = `700 ${w.px}px ${FONT}`;
+      for (const r of w.rows) { ctx.fillText(r, mid, y); y += w.rowHeight; }
+      y += WORD_ROWS_AFTER;
     }
     if (art.tricky.length) {
       label("Tricky words. You just know these.");
