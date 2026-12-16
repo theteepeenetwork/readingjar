@@ -39,28 +39,28 @@ Working titles, 15 December 2026. Every title passes the checker at its step. �
 | 2.5 | | Gus the Bug | Gus and the Big Bad Bug ✓ |
 | 2.5 | | Nan and Ted | Nan Has a Big Fan ✓ |
 | 2.5 | | Nan and Ted | Nan and the Hot Pot ✓ |
-| 3.1 | j v w x | Jet the Vet | Jet the Vet |
-| 3.1 | | Jet the Vet | Jet and the Ox |
-| 3.2 | y z zz qu | Jet the Vet | Jet and the Buzz Bug |
-| 3.3 | ch sh th ng | Jet the Vet | A Fish in a Dish |
-| 3.3 | | Ask Doc Fox | Can a Fish Sing? |
-| 3.4 | ai ee igh oa | Jet the Vet | Jet in the Rain |
-| 3.4 | | Queen Jess | Queen Jess and the Moth |
-| 3.4 | | Queen Jess | The Goat in the Moat |
-| 3.4 | | Ask Doc Fox | Look at Teeth |
-| 3.4 | | Ask Doc Fox | Rain and Hail |
-| 3.5 | oo ar or ur | Queen Jess | Queen Jess and the Cook |
-| 3.5 | | Zip's Moon Shop | A Job for Zip |
-| 3.5 | | Zip's Moon Shop | Zip and the Moon Car |
-| 3.5 | | The Torch Club | The Dark Wood |
-| 3.6 | ow oi ear | Queen Jess | The Coin in the Well |
+| 3.1 | j v w x | Jet the Vet | Jet the Vet ✓ |
+| 3.1 | | Jet the Vet | Jet and the Ox ✓ |
+| 3.2 | y z zz qu | Jet the Vet | Jet and the Buzz Bug ✓ |
+| 3.3 | ch sh th ng | Jet the Vet | A Fish in a Dish ✓ |
+| 3.3 | | Ask Doc Fox | Can a Fish Sing? ✓ |
+| 3.4 | ai ee igh oa | Jet the Vet | Jet in the Rain ✓ |
+| 3.4 | | Queen Jess | Queen Jess and the Moth ✓ |
+| 3.4 | | Queen Jess | The Goat in the Moat ✓ |
+| 3.4 | | Ask Doc Fox | Look at Teeth ✓ |
+| 3.4 | | Ask Doc Fox | Rain and Hail ✓ |
+| 3.5 | oo ar or ur | Queen Jess | Queen Jess and the Cook ✓ |
+| 3.5 | | Zip's Moon Shop | A Job for Zip ✓ |
+| 3.5 | | Zip's Moon Shop | Zip and the Moon Car ✓ |
+| 3.5 | | The Torch Club | The Dark Wood ✓ |
+| 3.6 | ow oi ear | Queen Jess | The Coin in the Well ✓ |
 | 3.6 | | Zip's Moon Shop | Hat On! ✓ |
-| 3.6 | | Zip's Moon Shop | The Big Boing |
-| 3.6 | | Ask Doc Fox | Hoot! An Owl at Night |
-| 3.6 | | The Torch Club | A Coin in the Soil |
-| 3.7 | air ure er | Queen Jess | The Dark Tower |
-| 3.7 | | Zip's Moon Shop | Fair Hair for Bob |
+| 3.6 | | Zip's Moon Shop | The Big Boing ✓ |
+| 3.6 | | Ask Doc Fox | Hoot! An Owl at Night ✓ |
+| 3.6 | | The Torch Club | A Coin in the Soil ✓ |
+| 3.7 | air ure er | Queen Jess | The Dark Tower ✓ |
+| 3.7 | | Zip's Moon Shop | Fair Hair for Bob ✓ |
 | 3.7 | | Ask Doc Fox | Up to the Moon ✓ |
-| 3.7 | | The Torch Club | The Fair at Night |
+| 3.7 | | The Torch Club | The Fair at Night ✓ |
 
 41 books: 18 in Phase 2 and 23 in Phase 3. Phases 4 and 5 are next, once these series are approved.
