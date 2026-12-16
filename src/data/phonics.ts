@@ -53,3 +53,42 @@ export function stepOf(levelId: string): Step | undefined {
   for (const phase of PHASES) { const s = phase.steps.find((x) => x.id === levelId); if (s) return s; }
   return undefined;
 }
+
+/** The default progression every level is named in. Other schemes map onto it (data/schemes/). */
+export const PROGRESSION_NAME = "Letters and Sounds";
+
+export const phaseOf = (levelId: string) => PHASES.find((p) => p.id === levelId.split(".")[0]);
+export const stepNumber = (levelId: string) => Number(levelId.split(".")[1] ?? 0);
+
+/** What a step brings in: its new spellings, or (Phase 4) what it adds instead. */
+export const stepFocus = (step: Step) => (step.newSpellings.length ? step.newSpellings.join(" ") : step.adds ?? "");
+
+/** Spellings taught in the phases and steps before this level. */
+export function knownBefore(levelId: string): string[] {
+  const out: string[] = [];
+  for (const phase of PHASES) for (const step of phase.steps) {
+    if (step.id === levelId) return out;
+    out.push(...step.newSpellings);
+  }
+  return out;
+}
+
+export interface SeriesSounds {
+  phase: Phase; steps: Step[]; focus: string[]; knownBefore: string[]; range: string;
+}
+
+/** Where a series sits in the progression: the steps its books are written at, the
+ *  sounds those steps teach, and what a child already knows before book 1. */
+export function seriesSounds(levels: string[]): SeriesSounds | undefined {
+  const phase = levels.length ? phaseOf(levels[0]) : undefined;
+  if (!phase) return undefined;
+  const steps = phase.steps.filter((s) => levels.includes(s.id));
+  if (!steps.length) return undefined;
+  const first = stepNumber(steps[0].id), last = stepNumber(steps[steps.length - 1].id);
+  return {
+    phase, steps,
+    focus: steps.flatMap((s) => s.newSpellings),
+    knownBefore: knownBefore(steps[0].id),
+    range: first === last ? `${phase.label}, step ${first}` : `${phase.label}, steps ${first} to ${last}`,
+  };
+}

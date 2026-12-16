@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import { fetchSession, type Session } from "./data/storyjar";
 import { Shell } from "./components/Shell";
 import { Library } from "./screens/Library";
 import { SeriesScreen } from "./screens/Series";
 import { BookScreen } from "./screens/Book";
-import { Plan } from "./screens/Plan";
+import { Progression } from "./screens/Plan";
 import { Gate } from "./screens/Gate";
 
 export function App() {
@@ -22,7 +22,8 @@ export function App() {
         <Route path="/" element={<Library />} />
         <Route path="/series/:id" element={<SeriesScreen />} />
         <Route path="/book/:slug" element={<BookScreen />} />
-        <Route path="/plan" element={<Plan />} />
+        <Route path="/progression" element={<Progression />} />
+        <Route path="/plan" element={<Navigate to="/progression" replace />} />
         <Route path="*" element={<p className="muted">That page isn’t here. <a href={import.meta.env.BASE_URL}>Back to the library</a></p>} />
       </Routes>
     </Shell>

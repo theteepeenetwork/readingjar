@@ -62,3 +62,17 @@
 img.pic { width: 100%; height: 100%; object-fit: contain; background: #fff; padding: var(--space-2); }
 .assign { display: grid; gap: var(--space-3); justify-items: start; }
 .assign .err { color: var(--danger, #b42318); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sounds { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; }
+.sound { display: inline-block; min-width: 1.7em; padding: 1px 6px; text-align: center; border: 2px solid var(--line-strong); border-radius: 6px; background: var(--surface); font-size: 17px; line-height: 1.3; }
+.strip { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }
+.strip li { flex: 1 1 110px; display: grid; gap: 4px; align-content: start; padding: 6px 8px; border-radius: var(--radius-md); border: 2px dashed var(--line); background: var(--surface-sunk); opacity: .7; }
+.strip li.on { border: 2px solid var(--action); background: var(--action-tint); opacity: 1; }
+.strip-n { font-size: 13px; font-weight: 700; color: var(--ink-muted); }
+.strip li.on .strip-n { color: var(--action-ink); }
+.phase-sum { margin: 0; }
+.scroll-x { overflow-x: auto; }
+.matrix th, .matrix td { min-width: 120px; }
+.matrix td.has { background: var(--action-tint); }
+.stack { display: grid; gap: var(--space-3); }
+.stack p { margin: 0; }

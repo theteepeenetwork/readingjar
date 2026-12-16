@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { findBook, seriesOf } from "../data/library";
-import { levelLabel } from "../data/phonics";
+import { knownBefore, levelLabel, PROGRESSION_NAME, stepOf } from "../data/phonics";
+import { Sounds } from "./parts";
 import type { Book } from "../data/books";
 import { bookToActivity, hasAllPictures, pictureFor, sendToStoryjar } from "../data/toStoryjar";
 import { STORYJAR_SIGN_IN } from "../data/storyjar";
@@ -38,6 +39,20 @@ function AssignInStoryjar({ book, seriesTitle }: { book: Book; seriesTitle?: str
   );
 }
 
+/** The book's place in the progression: the sounds new at its step and the ones it builds on. */
+function BookSounds({ level }: { level: string }) {
+  const st = stepOf(level);
+  if (!st) return null;
+  const before = knownBefore(level);
+  return (
+    <section className="card pad stack" aria-label="Sounds in this book">
+      <h2 className="h sub">Sounds: {levelLabel(level)}</h2>
+      <p>{st.newSpellings.length ? <><b>Focus sounds</b> (new at this step): <Sounds list={st.newSpellings} /></> : <><b>Focus:</b> {st.adds}</>}</p>
+      {before.length > 0 && <p className="small">Also uses the sounds taught before this step in {PROGRESSION_NAME}: <Sounds list={before} /></p>}
+    </section>
+  );
+}
+
 /** Bold **like this** inside a line, without HTML injection. */
 function Rich({ text }: { text: string }) {
   return <>{text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map((p, i) =>
@@ -54,6 +69,8 @@ export function BookScreen() {
       <p className="crumb"><Link to="/">Library</Link> › {series ? <Link to={`/series/${series.id}`}>{series.title}</Link> : book.series}</p>
       <h1 className="h title">{book.title}</h1>
       <p className="meta"><span className="pill genre">{book.genre}</span> <span className="pill step">{levelLabel(book.level)}</span> <span className="muted">Book {book.order} · {book.pages.length} pages · {r.wordCount} words</span></p>
+
+      <BookSounds level={book.level} />
 
       <section className={`card pad check ${r.decodable && !r.tooManyTricky ? "ok" : "bad"}`} aria-label="Decodability check">
         <h2 className="h sub">{r.decodable ? "✓ Decodable at " + levelLabel(book.level) : `✗ ${r.flags.length} word${r.flags.length === 1 ? "" : "s"} to fix`}</h2>

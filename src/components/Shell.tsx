@@ -10,7 +10,7 @@ export function Shell({ teacher, children }: { teacher: string | null; children:
           <NavLink to="/" className="brand h">Reading<span>jar</span></NavLink>
           <nav aria-label="Main">
             <NavLink to="/" end>Library</NavLink>
-            <NavLink to="/plan">Plan</NavLink>
+            <NavLink to="/progression">Progression</NavLink>
           </nav>
           {teacher && <span className="who muted">{teacher}</span>}
         </div>
