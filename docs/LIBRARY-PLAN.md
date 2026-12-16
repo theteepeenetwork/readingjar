@@ -27,18 +27,18 @@ Working titles, 15 December 2026. Every title passes the checker at its step. �
 | 2.2 | | Tap! Tap! | Mad Dad ✓ |
 | 2.3 | g o c k | Tap! Tap! | A Dog in a Pot ✓ |
 | 2.3 | | Tap! Tap! | Kit Got a Cod ✓ |
-| 2.4 | ck e u r | Meg's Pot | Meg and the Red Rug |
-| 2.4 | | Gus the Bug | Gus in a Cup |
-| 2.4 | | Nan and Ted | Ted Can Run |
+| 2.4 | ck e u r | Meg's Pot | Meg and the Red Rug ✓ |
+| 2.4 | | Gus the Bug | Gus in a Cup ✓ |
+| 2.4 | | Nan and Ted | Ted Can Run ✓ |
 | 2.5 | h b f ff l ll ss | Meg's Pot | The Sock Hat ✓ |
-| 2.5 | | Meg's Pot | Meg and the Big Bell |
+| 2.5 | | Meg's Pot | Meg and the Big Bell ✓ |
 | 2.5 | | Dot and Bud | The Map in the Tin ✓ |
-| 2.5 | | Dot and Bud | Dot and Bud Dig |
-| 2.5 | | Dot and Bud | Dot and Bud in the Fog |
-| 2.5 | | Gus the Bug | Gus on a Bus |
-| 2.5 | | Gus the Bug | Gus and the Big Bad Bug |
-| 2.5 | | Nan and Ted | Nan Has a Big Fan |
-| 2.5 | | Nan and Ted | Nan and the Hot Pot |
+| 2.5 | | Dot and Bud | Dot and Bud Dig ✓ |
+| 2.5 | | Dot and Bud | Dot and Bud in the Fog ✓ |
+| 2.5 | | Gus the Bug | Gus on a Bus ✓ |
+| 2.5 | | Gus the Bug | Gus and the Big Bad Bug ✓ |
+| 2.5 | | Nan and Ted | Nan Has a Big Fan ✓ |
+| 2.5 | | Nan and Ted | Nan and the Hot Pot ✓ |
 | 3.1 | j v w x | Jet the Vet | Jet the Vet |
 | 3.1 | | Jet the Vet | Jet and the Ox |
 | 3.2 | y z zz qu | Jet the Vet | Jet and the Buzz Bug |
@@ -63,4 +63,4 @@ Working titles, 15 December 2026. Every title passes the checker at its step. �
 | 3.7 | | Ask Doc Fox | Up to the Moon ✓ |
 | 3.7 | | The Torch Club | The Fair at Night |
 
-41 books: 19 in Phase 2 and 22 in Phase 3. Phases 4 and 5 are next, once these series are approved.
+41 books: 18 in Phase 2 and 23 in Phase 3. Phases 4 and 5 are next, once these series are approved.
