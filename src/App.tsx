@@ -7,6 +7,7 @@ import { SeriesScreen } from "./screens/Series";
 import { BookScreen } from "./screens/Book";
 import { Progression } from "./screens/Plan";
 import { Gate } from "./screens/Gate";
+import { ReadingLog } from "./screens/ReadingLog";
 
 export function App() {
   const [session, setSession] = useState<Session | null>(null);
@@ -23,6 +24,7 @@ export function App() {
         <Route path="/series/:id" element={<SeriesScreen />} />
         <Route path="/book/:slug" element={<BookScreen />} />
         <Route path="/progression" element={<Progression />} />
+        <Route path="/log" element={<ReadingLog />} />
         <Route path="/plan" element={<Navigate to="/progression" replace />} />
         <Route path="*" element={<p className="muted">That page isn’t here. <a href={import.meta.env.BASE_URL}>Back to the library</a></p>} />
       </Routes>

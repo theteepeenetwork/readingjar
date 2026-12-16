@@ -71,7 +71,7 @@ img.pic { width: 100%; height: 100%; object-fit: contain; background: #fff; padd
 .strip-n { font-size: 13px; font-weight: 700; color: var(--ink-muted); }
 .strip li.on .strip-n { color: var(--action-ink); }
 .phase-sum { margin: 0; }
-.scroll-x { overflow-x: auto; }
+.scroll-x { overflow-x: auto; position: relative; }
 .matrix th, .matrix td { min-width: 120px; }
 .matrix td.has { background: var(--action-tint); }
 .stack { display: grid; gap: var(--space-3); }
@@ -89,3 +89,30 @@ img.pic { width: 100%; height: 100%; object-fit: contain; background: #fff; padd
 .schemes td.sch { background: color-mix(in srgb, var(--sch) 9%, transparent); border-left: 4px solid color-mix(in srgb, var(--sch) 45%, transparent); }
 .schemes thead th.sch { background: color-mix(in srgb, var(--sch) 20%, transparent); border-top: 6px solid var(--sch); border-left: 4px solid color-mix(in srgb, var(--sch) 45%, transparent); }
 .schemes td.sch b { color: var(--ink); }
+
+/* Reading log. A book's state never relies on colour alone: solid green + star
+   for complete, dashed outline + dash for still reading. */
+.err { color: var(--slipped-ink); }
+.lbl { display: grid; gap: var(--space-1); font-weight: 700; font-size: var(--text-label); }
+.field.inline { width: auto; min-width: 12em; }
+.picker { display: flex; align-items: end; gap: var(--space-2); max-width: 420px; }
+.picker .lbl { flex: 1; }
+.picker .field.inline { min-width: 0; width: 100%; }
+.picker .b-icon { font-size: 26px; line-height: 1; }
+.log-top { display: flex; gap: var(--space-5); align-items: end; flex-wrap: wrap; }
+.lastheard { background: var(--surface-sunk); border-radius: var(--radius-md); padding: var(--space-3) var(--space-4); }
+.choice { border: 0; padding: 0; margin: 0; display: grid; gap: var(--space-2); }
+.opts-row { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.readwell { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-3) var(--space-4); border: 2px solid var(--line); border-radius: var(--radius-md); cursor: pointer; }
+.readwell input { width: 24px; height: 24px; margin-top: 2px; accent-color: var(--secure); flex: none; }
+.linkbtn { background: none; border: 0; padding: 0; min-height: var(--tap-min); display: inline-flex; align-items: center; gap: var(--space-2); font: inherit; font-weight: 700; color: var(--action-ink); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.log-table td, .log-table th { vertical-align: middle; }
+.small-btn { min-height: var(--tap-min); padding: 0 var(--space-4); font-size: 15px; }
+.booklist { list-style: none; padding: 0 !important; margin: 0 !important; display: grid; gap: var(--space-3); }
+.booklist li { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--space-4); align-items: center; padding: var(--space-3) 0; border-top: 2px solid var(--line-soft); }
+.booklist li > .state { grid-column: 2; grid-row: 1 / span 3; }
+.booktitle { font-size: 19px; font-weight: 700; }
+.state { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: var(--radius-pill); font-weight: 700; font-size: var(--text-label); white-space: nowrap; }
+.s-done { background: var(--secure); color: var(--on-secure); border: 2px solid var(--secure); }
+.s-reading { background: var(--surface); color: var(--ink-muted); border: 2px dashed var(--unchecked-border); }
+.page > * { min-width: 0; }
