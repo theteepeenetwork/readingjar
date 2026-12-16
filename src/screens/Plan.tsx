@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { SERIES } from "../data/library";
 import { PHASES, PROGRESSION_NAME } from "../data/phonics";
 import { Sounds } from "./parts";
+import { SCHEME_GUIDE, SCHEME_GUIDE_RULE, SCHEME_GUIDE_TRICKY, SCHEMES } from "../data/schemeGuide";
 
 /** The whole progression: every phase and step, the sounds each step brings in,
  *  and which series has books at that step. */
@@ -11,7 +12,7 @@ export function Progression() {
       <div className="intro">
         <h1 className="h title">Progression</h1>
         <p>Readingjar levels books by the {PROGRESSION_NAME} phases, each split into teaching steps in the order the sounds are taught. A book at a step uses only the sounds up to that step and the tricky words of its phase. Read across a row to see every book that practises a step; read down a column to see how a series climbs through the phase.</p>
-        <p className="small muted">Schools using another scheme (Sounds-Write, Read Write Inc. and others) can match their units to these steps: the sounds are the same, only the order and names differ.</p>
+        <p className="small">Using another scheme? The sounds are the same, only the order and names differ. <a href="#schemes">See how the main schemes match these phases</a></p>
       </div>
       {PHASES.filter((p) => p.steps.length).map((phase) => {
         const series = SERIES.filter((s) => s.books.some((b) => b.level.startsWith(`${phase.id}.`)));
@@ -45,6 +46,35 @@ export function Progression() {
           </section>
         );
       })}
+      <SchemeTable />
     </>
+  );
+}
+
+function SchemeTable() {
+  return (
+    <section id="schemes" className="card pad stack" aria-labelledby="schemes-h">
+      <h2 id="schemes-h" className="h sub">Using another phonics scheme</h2>
+      <p>How the most used schemes in England line up with the {PROGRESSION_NAME} phases. Each box gives the matching part of that scheme, then what is different.</p>
+      <p className="rule"><b>{SCHEME_GUIDE_RULE}</b></p>
+      <div className="scroll-x">
+        <table className="plan schemes">
+          <thead><tr>
+            <th scope="col">{PROGRESSION_NAME}</th>
+            {SCHEMES.map((c) => <th key={c.id} scope="col">{c.name}<span className="small muted block">{c.units}</span></th>)}
+          </tr></thead>
+          <tbody>{SCHEME_GUIDE.map((row) => (
+            <tr key={row.phase}>
+              <th scope="row">{row.phase}<span className="small muted block">{row.teaches}</span></th>
+              {SCHEMES.map((c) => (
+                <td key={c.id}><b className="block">{row.cells[c.id].match}</b><span className="small">{row.cells[c.id].note}</span></td>
+              ))}
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+      <p className="small">{SCHEME_GUIDE_TRICKY}</p>
+      <p className="small muted">A guide drawn from each scheme&rsquo;s published teaching order (December 2026). Check unit numbers against your own scheme&rsquo;s materials.</p>
+    </section>
   );
 }

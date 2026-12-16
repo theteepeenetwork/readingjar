@@ -76,3 +76,8 @@ img.pic { width: 100%; height: 100%; object-fit: contain; background: #fff; padd
 .matrix td.has { background: var(--action-tint); }
 .stack { display: grid; gap: var(--space-3); }
 .stack p { margin: 0; }
+.block { display: block; }
+.rule { padding: var(--space-3); border-radius: var(--radius-md); background: var(--action-tint); }
+.schemes th, .schemes td { min-width: 190px; }
+.schemes tbody th { min-width: 160px; }
+.schemes td b { margin-bottom: 4px; }
