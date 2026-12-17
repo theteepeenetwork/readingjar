@@ -25,7 +25,7 @@ Queen Jess sat up.
 "Dan! Dan! Can you hear that?
 It is in the dark tower!"
 
-Picture: Queen Jess sits bolt upright and shakes Dan, who is asleep on a little bed at the foot of hers, his feathered cap over his eyes.
+Picture: Queen Jess, holding a candle, rushes into Dan's little room next door and shakes him awake in his small bed, his feathered cap over his eyes.
 
 ## Page 3
 Queen Jess and Dan got a light.
@@ -63,7 +63,7 @@ but Fig can not get down!
 "Hoo-er!"
 Fig is fed up!
 
-Picture: Fig peers down the steep spiral stairs, legs wobbly, then looks up at Queen Jess with big sad eyes.
+Picture: At the top of the tower, Fig stands at the top step peering down the stone stairs that curve away along the wall, legs wobbly, and looks round at Queen Jess with big sad eyes.
 
 ## Page 8
 Dan got a bun.
