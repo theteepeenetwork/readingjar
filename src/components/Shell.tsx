@@ -11,6 +11,7 @@ export function Shell({ teacher, children }: { teacher: string | null; children:
           <nav aria-label="Main">
             <NavLink to="/" end>Library</NavLink>
             <NavLink to="/progression">Progression</NavLink>
+            <NavLink to="/log">Reading log</NavLink>
           </nav>
           {teacher && <span className="who muted">{teacher}</span>}
         </div>

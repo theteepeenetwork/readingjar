@@ -80,6 +80,7 @@ export function BookScreen() {
       </section>
 
       <AssignInStoryjar book={book} seriesTitle={series?.title} />
+      <p className="small"><Link to={`/log?view=log&book=${book.slug}`}>Log a read of this book</Link> in the reading log, and mark it complete when a child reads it well.</p>
 
       <section className="card pad">
         <h2 className="h sub">Before you read</h2>

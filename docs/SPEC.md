@@ -139,6 +139,16 @@ Re-publishing updates the same activity (`update_activity`), never makes a secon
 
 This needs new routes in StoryJar (`onlineportfolio`), following Spelljar's pattern and `SAFEGUARDING.md`.
 
+### 6a. Reading log (built 16 December 2026, owner's request)
+
+"A log for who has read what book and when, and mark which book is complete, as in, judged to be read well." Modelled on the reading log in the owner's classroom hub, cut down to what a decodable library needs.
+
+- **Where it lives:** in StoryJar, on the StoryJar pupil (`ReadingLogEntry`, StoryJar's `docs/readingjar.md`). Readingjar reads and writes it through `/api/readingjar/v1/classes`, `/classes/:id/log` and `/log`, and keeps no copy, so Readingjar itself still stores no child data. Erasing a pupil in StoryJar erases their log; the per-child export includes it.
+- **One entry** = one time the teacher heard one child read one book: the day, the book, which of the three reads (§4a, optional), how the book fitted (too easy, about right, too hard; optional), and **read well**. No free-text note, on purpose (a note beside a child's name collects health and home details).
+- **Complete:** a book is complete for a child once any read of it is marked read well. The teacher can mark or unmark it later from the child's page.
+- **Screens** (`/log`): **Log a read** (step through the class child by child, "Save and next child"), **One child** (their books, complete or still reading, and every read), **Whole class** (longest wait first: last heard, days since, reads in six weeks, the book they are reading now, books complete). The book page links to "Log a read of this book".
+- Later: use complete books to suggest each child's next book (§6), and show "who has read this" on the book page.
+
 ---
 
 ## 7. Writing the books
